@@ -1,12 +1,19 @@
 import { createBrowserRouter } from 'react-router';
 import { InvitePage } from '@/features/auth/InvitePage';
 import { LoginPage } from '@/features/auth/LoginPage';
+import { OpenCompanyPage } from '@/features/auth/OpenCompanyPage';
+import { ForgotPasswordPage, ResetPasswordPage } from '@/features/auth/PasswordResetPages';
 import { SignUpPage } from '@/features/auth/SignUpPage';
 import { CompanyPage } from '@/features/company/CompanyPage';
 import { HomePage } from '@/features/home/HomePage';
 import { DepartmentsPage } from '@/features/people/DepartmentsPage';
 import { MembersPage } from '@/features/people/MembersPage';
 import { TeamsPage } from '@/features/people/TeamsPage';
+import { InviteesTab } from '@/features/surveys/InviteesTab';
+import { JoinPage } from '@/features/surveys/JoinPage';
+import { QuestionsTab } from '@/features/surveys/QuestionsTab';
+import { SurveyPage } from '@/features/surveys/SurveyPage';
+import { SurveysPage } from '@/features/surveys/SurveysPage';
 import { Permissions } from '@/shared/domain/permissions';
 import { AppShell } from './AppShell';
 import { RequireCompany, RequirePermission } from './guards';
@@ -18,7 +25,11 @@ export const router = createBrowserRouter([
     children: [
       { path: '/login', element: <LoginPage /> },
       { path: '/sign-up', element: <SignUpPage /> },
+      { path: '/open-company', element: <OpenCompanyPage /> },
+      { path: '/forgot-password', element: <ForgotPasswordPage /> },
+      { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/invite', element: <InvitePage /> },
+      { path: '/join', element: <JoinPage /> },
       {
         element: <RequireCompany />,
         children: [
@@ -26,6 +37,20 @@ export const router = createBrowserRouter([
             element: <AppShell />,
             children: [
               { path: '/', element: <HomePage /> },
+              {
+                element: <RequirePermission permission={Permissions.manageSurveys} />,
+                children: [
+                  { path: '/surveys', element: <SurveysPage /> },
+                  {
+                    path: '/surveys/:surveyId',
+                    element: <SurveyPage />,
+                    children: [
+                      { index: true, element: <QuestionsTab /> },
+                      { path: 'invitees', element: <InviteesTab /> },
+                    ],
+                  },
+                ],
+              },
               {
                 element: <RequirePermission permission={Permissions.viewPeople} />,
                 children: [

@@ -44,12 +44,6 @@ export interface InvitationInput {
   teamId: string | null;
 }
 
-export interface InvitationLink {
-  id: string;
-  token: string;
-  expiresAt: string;
-}
-
 const PageSize = 50;
 
 const usePeopleKey = () => [...useCompanyKey(), 'people'] as const;
@@ -96,10 +90,8 @@ export const useUpdateMember = () =>
 
 export const useRemoveMember = () => usePeopleMutation((id: string) => http.delete(`/members/${id}`));
 
-export const useInvite = () => usePeopleMutation(async (input: InvitationInput) => (await http.post<InvitationLink>('/invitations', input)).data);
+export const useInvite = () => usePeopleMutation((input: InvitationInput) => http.post('/invitations', input));
 
-export const useRenewInvitation = () => usePeopleMutation(async (id: string) => (await http.post<InvitationLink>(`/invitations/${id}/renew`)).data);
+export const useResendInvitation = () => usePeopleMutation((id: string) => http.post(`/invitations/${id}/resend`));
 
 export const useCancelInvitation = () => usePeopleMutation((id: string) => http.delete(`/invitations/${id}`));
-
-export const invitationUrl = (token: string) => `${window.location.origin}/invite#${token}`;

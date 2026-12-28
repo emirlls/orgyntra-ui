@@ -22,6 +22,7 @@ const inside = (permissions: string[] = Object.values(Permissions)) => ({
     { id: 'm2', name: 'Ece', surname: 'Su', email: 'ece@x.test', role: 'Employee', departmentId: null, teamIds: [] },
   ]),
   'GET /invitations': list([]),
+  'GET /my-surveys': list([]),
 });
 
 const open = async (path: string) => {
@@ -144,16 +145,17 @@ describe('an invitation link', () => {
 describe('people', () => {
   beforeEach(signedIn);
 
-  it('invites someone and shows the link with the token after the #', async () => {
-    const calls = fakeApi({ ...inside(), 'POST /invitations': () => ({ data: { id: 'i1', token: 'tok', expiresAt: '2027-01-01T00:00:00Z' } }) });
+  it('invites someone by e-mail', async () => {
+    const calls = fakeApi({ ...inside(), 'POST /invitations': () => ({ status: 204 }) });
     const user = await open('/members');
     await user.click(await screen.findByRole('button', { name: 'Kişi davet et' }));
     const dialog = within(screen.getByRole('dialog'));
     await user.type(dialog.getByLabelText('E-posta'), 'yeni@x.test');
     await user.selectOptions(dialog.getByLabelText('Takım'), 'Destek');
-    await user.click(dialog.getByRole('button', { name: 'Bağlantı oluştur' }));
+    await user.click(dialog.getByRole('button', { name: 'Davet gönder' }));
 
-    expect(await screen.findByLabelText('Bağlantı')).toHaveValue(`${window.location.origin}/invite#tok`);
+    expect(await screen.findByText('yeni@x.test adresine davet gönderildi')).toBeVisible();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(sent(calls, '/invitations')[0]).toMatchObject({ body: { email: 'yeni@x.test', role: 'Employee', departmentId: null, teamId: 't1' }, headers: { __tenant: 'c1' } });
   });
 
@@ -193,5 +195,135 @@ describe('people', () => {
 
     expect(await screen.findByRole('heading', { name: 'Bu sayfaya erişiminiz yok' })).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Üyeler' })).not.toBeInTheDocument();
+  });
+});
+
+describe('links from an e-mail', () => {
+  it('open a company only after the address is proven', async () => {
+    const calls = fakeApi({
+      ...inside(),
+      'GET /sign-up': () => ({ data: { isOpen: true } }),
+      'POST /sign-up/request': () => ({ status: 204 }),
+      'POST /sign-up/preview': () => ({ data: { email: 'ayse@x.test' } }),
+      'POST /sign-up': () => ({ data: { companyId: 'c1', email: 'ayse@x.test' } }),
+      'POST /connect/token': () => ({ data: answer }),
+    });
+    const user = await open('/sign-up');
+    await user.type(await screen.findByLabelText('E-posta'), 'ayse@x.test');
+    await user.click(screen.getByRole('button', { name: 'Bağlantı gönder' }));
+    expect(await screen.findByRole('heading', { name: 'E-postanızı kontrol edin' })).toBeVisible();
+
+    await act(() => router.navigate('/open-company#secret'));
+    await user.type(await screen.findByLabelText('Şirket adı'), 'Yıldız');
+    await user.type(screen.getByLabelText('Ad'), 'Ayşe');
+    await user.type(screen.getByLabelText('Soyad'), 'Yılmaz');
+    await user.type(screen.getByLabelText('Parola belirleyin'), 'uzun-parola-1');
+    await user.click(screen.getByRole('button', { name: 'Şirketi aç' }));
+
+    await screen.findByRole('heading', { name: 'Merhaba Ayşe' });
+    expect(sent(calls, '/sign-up')[0]?.body).toMatchObject({ token: 'secret', companyName: 'Yıldız' });
+  });
+
+  it('set a new password and lead to signing in', async () => {
+    const calls = fakeApi({ 'GET /sign-up': () => ({ data: { isOpen: false } }), 'POST /password-reset': () => ({ status: 204 }) });
+    const user = await open('/reset-password#secret');
+    await user.type(await screen.findByLabelText('Parola belirleyin'), 'yeni-parola-1');
+    await user.click(screen.getByRole('button', { name: 'Parolayı değiştir' }));
+
+    expect(await screen.findByRole('heading', { name: 'Giriş yapın' })).toBeVisible();
+    expect(sent(calls, '/password-reset')[0]?.body).toEqual({ token: 'secret', password: 'yeni-parola-1' });
+  });
+});
+
+describe('surveys', () => {
+  const survey = (change: object = {}) => ({
+    id: 's1', title: 'Nabız', description: null, status: 'Draft', endsAt: '2099-01-01T09:00:00Z', concurrencyStamp: 'one',
+    questions: [
+      { id: 'q1', kind: 'Scale', topic: 'Workload', text: 'İş yüküm uygun.', isRequired: true, options: [] },
+      { id: 'q2', kind: 'Text', topic: null, text: 'Ne değişsin?', isRequired: false, options: [] },
+    ],
+    ...change,
+  });
+  const invitees = (change: object = {}) => () => ({ data: { everyoneId: null, teams: [], members: [], linkCount: 0, inviteCode: null, invitedCount: 0, ...change } });
+  beforeEach(signedIn);
+
+  it('saves the questions in their new order with the stamp it was given', async () => {
+    const calls = fakeApi({ ...inside(), 'GET /surveys/s1': () => ({ data: survey() }), 'GET /surveys': list([]), 'PUT /surveys/s1': (call) => ({ data: survey({ ...(call.body as object), questions: [], concurrencyStamp: 'two' }) }) });
+    const user = await open('/surveys/s1');
+    await user.click(await screen.findByRole('button', { name: '2. soruyu yukarı taşı' }));
+    expect(screen.getByRole('button', { name: 'Yayınla' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Soru ekle' }));
+    await user.click(screen.getByRole('button', { name: 'Kaydet' }));
+    expect(await screen.findByText('Bu alanı doldurun.')).toBeVisible();
+    expect(sent(calls, '/surveys/s1', 'PUT')).toHaveLength(0);
+
+    await user.type(screen.getAllByLabelText('Soru metni')[2]!, 'Hangisi?');
+    await user.selectOptions(screen.getAllByLabelText('Yanıt türü')[2]!, 'Tek seçim');
+    await user.type(screen.getByLabelText('Seçenekler'), 'Bir\nİki\n');
+    await user.click(screen.getByRole('button', { name: 'Kaydet' }));
+
+    await waitFor(() => expect(sent(calls, '/surveys/s1', 'PUT')).toHaveLength(1));
+    const body = sent(calls, '/surveys/s1', 'PUT')[0]?.body as { questions: { text: string; options: string[] }[] };
+    expect(body).toMatchObject({ concurrencyStamp: 'one', endsAt: '2099-01-01T09:00:00.000Z' });
+    expect(body.questions.map((q) => q.text)).toEqual(['Ne değişsin?', 'İş yüküm uygun.', 'Hangisi?']);
+    expect(body.questions[2]?.options).toEqual(['Bir', 'İki']);
+  });
+
+  it('asks before unsaved changes are lost', async () => {
+    fakeApi({ ...inside(), 'GET /surveys/s1': () => ({ data: survey() }), 'GET /surveys/s1/invitees': invitees() });
+    const user = await open('/surveys/s1');
+    await user.type(await screen.findByLabelText('Değerlendirme adı'), ' 2');
+    await user.click(screen.getByRole('link', { name: 'Davetliler' }));
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.getByLabelText('Değerlendirme adı')).toHaveValue('Nabız 2');
+
+    await user.click(screen.getByRole('link', { name: 'Davetliler' }));
+    await user.click(await screen.findByRole('button', { name: 'Kaydetmeden çık' }));
+    expect(await screen.findByText('0 kişi davetli')).toBeVisible();
+  });
+
+  it('says what is missing before publishing', async () => {
+    fakeApi({ ...inside(), 'GET /surveys/s1': () => ({ data: survey({ endsAt: null }) }), 'GET /surveys/s1/invitees': invitees() });
+    const user = await open('/surveys/s1');
+    await user.click(await screen.findByRole('button', { name: 'Yayınla' }));
+    const dialog = within(await screen.findByRole('dialog'));
+
+    expect(await dialog.findByText(/bitiş zamanı seçin/)).toBeVisible();
+    expect(dialog.getByText(/Birilerini davet edin/)).toBeVisible();
+    expect(dialog.queryByRole('button', { name: 'Yayınla' })).not.toBeInTheDocument();
+  });
+
+  it('invites teams and people and publishes', async () => {
+    const calls = fakeApi({
+      ...inside(), 'GET /surveys/s1': () => ({ data: survey() }), 'GET /surveys/s1/invitees': invitees({ invitedCount: 3 }),
+      'POST /surveys/s1/invitees': () => ({ status: 204 }), 'POST /surveys/s1/publish': () => ({ status: 204 }),
+    });
+    const user = await open('/surveys/s1/invitees');
+    await user.selectOptions(await screen.findByLabelText('Takım davet et'), 'Destek');
+    await user.click(screen.getByRole('button', { name: 'Kişi ekle' }));
+    await user.click(await screen.findByRole('checkbox', { name: /Ece Su/ }));
+    await user.click(screen.getByRole('button', { name: '1 kişiyi davet et' }));
+    await waitFor(() => expect(sent(calls, '/surveys/s1/invitees').map((c) => c.body)).toEqual([{ teamIds: ['t1'] }, { memberIds: ['m2'] }]));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'Yayınla' }));
+    await user.click(await within(await screen.findByRole('dialog')).findByRole('button', { name: 'Yayınla' }));
+    await waitFor(() => expect(sent(calls, '/surveys/s1/publish')).toHaveLength(1));
+  });
+
+  it('opens a link after signing in and shows the survey', async () => {
+    useSession.getState().clear();
+    const calls = fakeApi({
+      ...inside([]), 'GET /sign-up': () => ({ data: { isOpen: false } }), 'POST /connect/token': () => ({ data: answer }),
+      'POST /my-surveys/join': () => ({ data: { companyId: 'c1' } }), 'GET /my-surveys': list([{ id: 's1', title: 'Nabız', description: null, endsAt: '2099-01-01T09:00:00Z' }]),
+    });
+    const user = await open('/join#code');
+    await user.type(await screen.findByLabelText('E-posta'), 'ayse@x.test');
+    await user.type(screen.getByLabelText('Parola'), 'uzun-parola-1');
+    await user.click(screen.getByRole('button', { name: 'Giriş yap' }));
+
+    expect(await screen.findByRole('heading', { name: 'Nabız' })).toBeVisible();
+    expect(sent(calls, '/my-surveys/join')[0]?.body).toEqual({ code: 'code' });
+    expect(screen.queryByRole('link', { name: 'Değerlendirmeler' })).not.toBeInTheDocument();
   });
 });

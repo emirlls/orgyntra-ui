@@ -2,13 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { errorText } from '@/shared/api/errors';
 import { Button } from '@/shared/ui/Button';
-import type { IssuedLink } from './InviteDialog';
-import { useCancelInvitation, useInvitations, useRenewInvitation } from './peopleApi';
+import { useCancelInvitation, useInvitations, useResendInvitation } from './peopleApi';
 
-export function PendingInvitations({ onIssued }: { onIssued: (link: IssuedLink) => void }) {
+export function PendingInvitations() {
   const { t, i18n } = useTranslation();
   const invitations = useInvitations(true);
-  const renew = useRenewInvitation();
+  const resend = useResendInvitation();
   const cancel = useCancelInvitation();
   const onError = (error: unknown) => toast.error(errorText(error));
   if (!invitations.data?.length) return null;
@@ -31,8 +30,8 @@ export function PendingInvitations({ onIssued }: { onIssued: (link: IssuedLink) 
               </span>
             </span>
             <span className="-ml-4 flex sm:ml-0">
-              <Button look="quiet" disabled={renew.isPending} onClick={() => renew.mutate(invitation.id, { onSuccess: ({ token }) => onIssued({ email: invitation.email, token }), onError })}>
-                {t('invitations.renew')}
+              <Button look="quiet" disabled={resend.isPending} onClick={() => resend.mutate(invitation.id, { onSuccess: () => toast.success(t('invitations.sent', { email: invitation.email })), onError })}>
+                {t('invitations.resend')}
               </Button>
               <Button look="quiet" disabled={cancel.isPending} onClick={() => cancel.mutate(invitation.id, { onSuccess: () => toast.success(t('invitations.cancelled')), onError })}>
                 {t('invitations.cancel')}

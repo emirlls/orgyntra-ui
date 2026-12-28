@@ -4,7 +4,7 @@ export const en: typeof tr = {
   common: { cancel: 'Cancel', close: 'Close', save: 'Save', saved: 'Saved', loading: 'Loading', none: 'None', all: 'All', edit: 'Edit', delete: 'Delete', rename: 'Rename', name: 'Name' },
   nav: {
     label: 'Main menu', skip: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', switchCompany: 'Switch company', signOut: 'Sign out',
-    home: 'Home', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company',
+    home: 'Home', surveys: 'Surveys', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company',
   },
   roles: { CompanyAdmin: 'Company administrator', PeopleOps: 'Human resources', ReportViewer: 'Report viewer', Employee: 'Employee' },
   roleHints: {
@@ -19,7 +19,10 @@ export const en: typeof tr = {
     email: 'E-mail', password: 'Password', newPassword: 'Choose a password', passwordHint: 'At least 10 characters with a lowercase letter and a digit.', name: 'First name', surname: 'Last name', companyName: 'Company name',
     loginTitle: 'Sign in', login: 'Sign in', wrong: 'Wrong e-mail or password. Repeated wrong attempts lock the account for a short time.',
     noCompany: 'Is your company not on Orgyntra yet?', openCompany: 'Open a company', haveAccount: 'Do you have an account?',
-    signUpTitle: 'Open your company', signUpText: 'You become its first administrator and invite your people afterwards.', signUp: 'Open the company', closed: 'New company sign-up is closed right now.',
+    sendLink: 'Send link', checkMail: 'Check your e-mail', notArrived: 'If it does not arrive within a few minutes, look in your spam folder or ask again.', sendAgain: 'Ask again', signUpSent: 'We sent an e-mail to {{email}}. Open your company with the link in it.', confirmed: 'Your address {{email}} is confirmed. You become the first administrator of the company.',
+    linkFailed: 'The link could not be opened', linkIncomplete: 'The link is incomplete. Make sure you opened the whole link from the e-mail.', newLink: 'Ask for a new link',
+    forgot: 'I forgot my password', forgotTitle: 'Reset your password', forgotText: 'Enter the e-mail address of your account.', resetSent: 'If {{email}} has an account, we sent it a password link.', resetTitle: 'Choose a new password', resetText: 'Your sessions on other devices end.', reset: 'Change password', resetDone: 'Your password has changed. Sign in with the new one.',
+    signUpTitle: 'Open your company', signUpText: 'Enter your e-mail address and we will send you a link. You become the first administrator of the company.', signUp: 'Open the company', closed: 'New company sign-up is closed right now.',
   },
   invite: {
     title: '{{company}} invites you', newText: 'Open your account with {{email}}. Only you will know your password.', existingText: 'You have an account with {{email}}. Sign in to join.',
@@ -29,7 +32,7 @@ export const en: typeof tr = {
   },
   home: {
     hello: 'Hello {{name}}', emptyTitle: 'No open surveys', emptyText: 'When your company invites you to a survey, it appears here.',
-    setupTitle: 'Prepare your company', setupText: 'Decide who will take part before you send a survey.',
+    openSurveys: 'Surveys you are invited to', setupTitle: 'Prepare your company', setupText: 'Decide who will take part before you send a survey.',
     departments: 'Add departments', departmentsText: 'Reports are broken down by department.', teams: 'Create a team', teamsText: 'You can invite a whole team to a survey at once.', members: 'Invite employees', membersText: 'Each person joins with their own link and chooses their own password.', done: 'Done',
   },
   members: {
@@ -38,9 +41,26 @@ export const en: typeof tr = {
     editTitle: 'Edit member', remove: 'Remove from company', removeTitle: 'Remove {{name}} from the company?', removeText: 'They lose access at once and leave their teams. You can invite them again.', removed: 'Member removed',
   },
   invitations: {
-    title: 'Pending invitations', formTitle: 'Invite someone', formText: 'Makes a personal link that works once within 7 days.', create: 'Create link', linkTitle: 'The invitation link is ready', linkText: 'Send the link to {{email}} yourself. For safety it is shown only now; you can renew it if it is lost.', link: 'Link', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Could not copy. Select the link and copy it.', another: 'Invite someone else', done: 'Done',
-    expires: 'Valid until {{date}}', expired: 'Expired', renew: 'Renew link', cancel: 'Cancel invitation', cancelled: 'Invitation cancelled',
+    title: 'Pending invitations', formTitle: 'Invite someone', formText: 'We send this address a link that works once within 7 days.', create: 'Send invitation', sent: 'Invitation sent to {{email}}',
+    expires: 'Valid until {{date}}', expired: 'Expired', resend: 'Send again', cancel: 'Cancel invitation', cancelled: 'Invitation cancelled',
   },
+  surveys: {
+    title: 'Surveys', text: 'Prepare the questions, choose who takes part and publish.', create: 'Prepare a survey', createAction: 'Create draft', emptyTitle: 'No surveys yet', emptyText: 'Start with ready-made questions or write your own.', back: 'All surveys', sections: 'Survey sections',
+    status: { Draft: 'Draft', Published: 'Published', Closed: 'Closed' }, ends: 'Open until {{date}}', endDate: 'End: {{date}}', noEnd: 'No end chosen',
+    name: 'Survey name', nameHint: 'Employees see this name.', start: 'How do you want to start?', template: 'With ready-made questions', templateText: '13 questions on management, workload, career and more. Change whatever you like.', blank: 'With an empty page', blankText: 'Write all the questions yourself.',
+    questions: 'Questions', invitees: 'Invited', description: 'Description', descriptionHint: 'Tell employees briefly why you are asking.', end: 'End',
+    questionCount_one: '{{count}} question', questionCount_other: '{{count}} questions', noQuestionsTitle: 'No questions yet', noQuestionsText: 'You need at least one question to publish.', addQuestion: 'Add question', question: 'Question {{number}}', questionText: 'Question text', kind: 'Answer type', topic: 'Topic', noTopic: 'No topic', required: 'Answer required', optional: 'optional', options: 'Options', optionsHint: 'Write one option on each line.', optionsInvalid: 'Write 2 to 20 different options.', optionTooLong: 'An option can have at most 120 characters.',
+    moveUp: 'Move question {{number}} up', moveDown: 'Move question {{number}} down', deleteQuestion: 'Delete question {{number}}', unsaved: 'There are unsaved changes', allSaved: 'All changes are saved', fixFirst: 'Fill in what is missing.', saveFirst: 'Save your changes first.', locked: 'Published questions cannot be changed, so everyone answers the same ones.',
+    kinds: { Scale: 'Score from 1 to 5', YesNo: 'Yes, no, not sure', SingleChoice: 'Single choice', MultipleChoice: 'Multiple choice', Text: 'Written answer' },
+    topics: { Direction: 'Overall direction', Management: 'Management communication and transparency', Culture: 'Culture', Compensation: 'Pay and benefits', WorkLifeBalance: 'Work-life balance', Career: 'Career and growth', JobSecurity: 'Job security', Workload: 'Workload and resources', Teamwork: 'Cooperation between teams', Engagement: 'Motivation and commitment', Tools: 'Technology, tools and processes' },
+    publish: 'Publish', publishTitle: 'Publish the survey', publishText: 'The questions cannot change afterwards. You can still change who is invited and when it ends.', published: 'Survey published', missingText: 'Complete these before publishing:', missingQuestions: 'Add at least one question.', missingEnd: 'Choose an end in the future and save.', missingInvitees: 'Invite someone or create an invite link.', alsoByLink: 'Members who open the link can take part too',
+    moveEnd: 'Change end', moveEndText: 'Until then people can answer and update their answers.', endInvalid: 'Choose a time in the future.', close: 'Close', closeTitle: 'Close the survey now?', closeText: 'Nobody can answer or update an answer any more. A closed survey cannot be opened again.', closed: 'Survey closed',
+    deleteTitle: 'Delete {{title}}?', deleteText: 'The draft and its questions are deleted for good.', deleted: 'Draft deleted', leaveTitle: 'Leave without saving?', leaveText: 'Your unsaved changes will be lost.', leave: 'Leave without saving',
+    invitedCount_one: '{{count}} person invited', invitedCount_other: '{{count}} people invited', wereInvited_one: '{{count}} person was invited', wereInvited_other: '{{count}} people were invited', inviteesText: 'Someone invited in several ways counts once. Nobody can see who answered.', closedInvitees: 'The survey is closed, so who is invited can no longer change.',
+    everyone: 'Invite the whole company', everyoneText: 'Members who join later are invited too.', teamsText: 'People added to the team later can take part; those who leave it lose the invitation.', addTeam: 'Invite a team', people: 'People', peopleText: 'Members you choose one by one.', addPeople: 'Invite people', invite_one: 'Invite {{count}} person', invite_other: 'Invite {{count}} people', invited: 'Invited', uninvite: 'Remove invitation', uninviteOf: 'Remove the invitation of {{name}}',
+    link: 'Invite link', linkText: 'Only signed-in members of the company can take part with this link.', linkLabel: 'Link', createLink: 'Create link', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Could not copy. Select the link and copy it.', renewLink: 'Renew', removeLink: 'Remove', linkCount_one: '{{count}} person joined by the link', linkCount_other: '{{count}} people joined by the link',
+  },
+  join: { title: 'Opening the survey', done: 'You are invited to the survey', failed: 'The survey could not be opened' },
   teams: {
     title: 'Teams', text: 'You can invite a team to a survey as a whole. A person can be in several teams.', create: 'Create team', createTitle: 'Create team', renameTitle: 'Rename team', emptyTitle: 'No teams yet', emptyText: 'Gather the people who work together in a team.', chooseTitle: 'Choose a team', chooseText: 'Choose a team from the list to see its members.', missing: 'This team no longer exists',
     addMembers: 'Add people', addTitle: 'Add to {{team}}', add_one: 'Add {{count}} person', add_other: 'Add {{count}} people', addNone: 'Choose people', added: 'Added to the team', nobodyTitle: 'Nobody is in the team', nobodyText: 'Add people from your company.', remove: 'Remove from team', removeOf: 'Remove {{name}} from the team', removed: 'Removed from the team', noMatch: 'There is nobody to add.',
