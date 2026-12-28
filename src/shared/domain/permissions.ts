@@ -5,6 +5,7 @@ export const Permissions = {
   manageSurveys: 'Orgyntra.Company.ManageSurveys',
   viewReports: 'Orgyntra.Company.ViewReports',
   reviewThemes: 'Orgyntra.Company.ReviewThemes',
+  viewAuditLog: 'Orgyntra.Company.ViewAuditLog',
 } as const;
 
 export type Permission = (typeof Permissions)[keyof typeof Permissions];

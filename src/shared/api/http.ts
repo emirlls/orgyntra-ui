@@ -19,7 +19,8 @@ http.interceptors.request.use(async (config: SentConfig) => {
     config.headers.set('Authorization', `Bearer ${token}`);
   }
   const { companyId } = useSession.getState();
-  if (companyId) config.headers.set('__tenant', companyId);
+  // The platform is outside of every company, also for an administrator who is a member of one.
+  if (companyId && !config.url?.startsWith('/platform/')) config.headers.set('__tenant', companyId);
   config.headers.set('Accept-Language', i18n.language);
   return config;
 });

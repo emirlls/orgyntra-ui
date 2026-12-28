@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { AnswerPage } from '@/features/answers/AnswerPage';
+import { AuditLogPage, PlatformAuditLogPage } from '@/features/audit/AuditLogPages';
 import { InvitePage } from '@/features/auth/InvitePage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { OpenCompanyPage } from '@/features/auth/OpenCompanyPage';
@@ -11,6 +12,7 @@ import { ThemeReviewPage } from '@/features/insights/ThemeReviewPage';
 import { DepartmentsPage } from '@/features/people/DepartmentsPage';
 import { MembersPage } from '@/features/people/MembersPage';
 import { TeamsPage } from '@/features/people/TeamsPage';
+import { CompaniesPage } from '@/features/platform/CompaniesPage';
 import { PrivacyPage } from '@/features/privacy/PrivacyPage';
 import { ReportPage } from '@/features/reports/ReportPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
@@ -21,8 +23,9 @@ import { SurveyPage } from '@/features/surveys/SurveyPage';
 import { SurveysPage } from '@/features/surveys/SurveysPage';
 import { Permissions } from '@/shared/domain/permissions';
 import { AppShell } from './AppShell';
-import { RequireCompany, RequirePermission } from './guards';
+import { RequireCompany, RequirePermission, RequirePlatformAdmin } from './guards';
 import { NotFoundPage, RouteErrorPage } from './pages';
+import { PlatformShell } from './PlatformShell';
 
 export const router = createBrowserRouter([
   {
@@ -81,6 +84,22 @@ export const router = createBrowserRouter([
                 element: <RequirePermission permission={Permissions.manageCompany} />,
                 children: [{ path: '/company', element: <CompanyPage /> }],
               },
+              {
+                element: <RequirePermission permission={Permissions.viewAuditLog} />,
+                children: [{ path: '/audit-log', element: <AuditLogPage /> }],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        element: <RequirePlatformAdmin />,
+        children: [
+          {
+            element: <PlatformShell />,
+            children: [
+              { path: '/platform', element: <CompaniesPage /> },
+              { path: '/platform/audit-log', element: <PlatformAuditLogPage /> },
             ],
           },
         ],
