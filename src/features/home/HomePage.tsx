@@ -1,0 +1,61 @@
+import { Check, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { useMe } from '@/features/auth/meApi';
+import { useCan } from '@/features/company/companyApi';
+import { useMembers, useUnits } from '@/features/people/peopleApi';
+import { Permissions } from '@/shared/domain/permissions';
+import { Message, PageHeader } from '@/shared/ui/states';
+
+export function HomePage() {
+  const { t } = useTranslation();
+  const { data: me } = useMe();
+  const manage = useCan(Permissions.managePeople);
+  return (
+    <>
+      <PageHeader title={t('home.hello', { name: me?.name ?? '' })} />
+      {manage && <Setup />}
+      <Message title={t('home.emptyTitle')} text={t('home.emptyText')} />
+    </>
+  );
+}
+
+/** What a new company still lacks; gone once everything is there. */
+function Setup() {
+  const { t } = useTranslation();
+  const departments = useUnits('departments');
+  const teams = useUnits('teams');
+  const members = useMembers({});
+  if (!departments.data || !teams.data || !members.data) return null;
+
+  const steps = [
+    { to: '/departments', key: 'departments', done: departments.data.length > 0 },
+    { to: '/teams', key: 'teams', done: teams.data.length > 0 },
+    { to: '/members', key: 'members', done: (members.data.pages[0]?.totalCount ?? 0) > 1 },
+  ] as const;
+  if (steps.every((step) => step.done)) return null;
+
+  return (
+    <section className="mb-8 rounded-xl bg-cobalt-50 p-6">
+      <h2 className="text-xl font-semibold">{t('home.setupTitle')}</h2>
+      <p className="mt-1 text-muted">{t('home.setupText')}</p>
+      <ul className="mt-4 divide-y divide-cobalt-100">
+        {steps.map(({ to, key, done }) => (
+          <li key={key}>
+            <Link to={to} className="flex items-center gap-4 rounded py-3.5">
+              <span className="flex-1">
+                <span className="block font-semibold">{t(`home.${key}`)}</span>
+                <span className="block text-sm text-muted">{t(`home.${key}Text`)}</span>
+              </span>
+              {done ? (
+                <span className="flex items-center gap-1.5 text-sm font-medium text-cobalt-700"><Check className="size-5" aria-hidden />{t('home.done')}</span>
+              ) : (
+                <ChevronRight className="size-5 text-cobalt-700" aria-hidden />
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

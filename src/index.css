@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+
+  /* İznik tile: cobalt and turquoise on a white glaze, coral used sparingly. */
+  --color-cobalt-900: #17306b;
+  --color-cobalt-700: #24489c;
+  --color-cobalt-100: #dde6f8;
+  --color-cobalt-50: #eff4fc;
+  --color-turquoise: #23a6a8;
+  --color-coral: #d9503f;
+  --color-coral-700: #b23a2b;
+  --color-glaze: #f5f8fb;
+  --color-line: #d3dce8;
+  --color-ink: #1a2438;
+  --color-muted: #56637a;
+}
+
+@layer base {
+  body {
+    @apply bg-glaze font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+}
+
+/* Every piece starts turned at random and settles into the shared pattern, once. */
+@keyframes settle {
+  from {
+    transform: rotate(var(--from));
+  }
+}
+
+.tile {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--to));
+  animation: settle 1.4s cubic-bezier(0.3, 0, 0.1, 1) var(--delay) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    animation: none;
+  }
+}
