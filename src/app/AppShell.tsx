@@ -1,7 +1,7 @@
 import { Building2, ClipboardList, Home, LogOut, Menu, Network, UserRound, UsersRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { signOut } from '@/features/auth/authApi';
 import { useMe } from '@/features/auth/meApi';
 import { useCan, useCompany } from '@/features/company/companyApi';
@@ -70,6 +70,7 @@ export function AppShell() {
           <div className="mt-6 border-t border-white/20 px-3 pt-4 lg:mt-auto">
             <p className="truncate font-medium">{me && fullName(me)}</p>
             <p className="truncate text-sm text-white/75">{me?.email}</p>
+            <Link to="/privacy" className="mt-3 block w-fit rounded text-sm text-white/85 underline-offset-4 hover:underline">{t('privacy.nav')}</Link>
             <div className="mt-3 flex items-center justify-between">
               <button type="button" className="flex items-center gap-2 rounded text-sm text-white/85 hover:text-white" onClick={() => void signOut()}>
                 <LogOut className="size-4" aria-hidden />

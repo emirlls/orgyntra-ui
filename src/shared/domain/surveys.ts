@@ -11,4 +11,4 @@ export type SurveyStatus = 'Draft' | 'Published' | 'Closed';
 export const hasOptions = (kind: QuestionKind) => kind === 'SingleChoice' || kind === 'MultipleChoice';
 
 /** The same limits as in the API. */
-export const Limits = { title: 120, description: 1000, questions: 60, question: 300, minOptions: 2, maxOptions: 20, option: 120 } as const;
+export const Limits = { title: 120, description: 1000, questions: 60, question: 300, minOptions: 2, maxOptions: 20, option: 120, answer: 1000 } as const;

@@ -40,6 +40,8 @@ export interface Invitees {
   linkCount: number;
   inviteCode: string | null;
   invitedCount: number;
+  /** How many answered; nobody can see who. */
+  responseCount: number;
 }
 
 export interface MySurvey {
@@ -47,11 +49,12 @@ export interface MySurvey {
   title: string;
   description: string | null;
   endsAt: string;
+  hasAnswered: boolean;
 }
 
 const PageSize = 50;
 
-const useSurveysKey = () => [...useCompanyKey(), 'surveys'] as const;
+export const useSurveysKey = () => [...useCompanyKey(), 'surveys'] as const;
 
 export const useSurveys = () =>
   useInfiniteQuery({

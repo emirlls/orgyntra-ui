@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useBlocker, useNavigate, useOutletContext, useParams } from 'react-router';
+import { Link, NavLink, Outlet, useNavigate, useOutletContext, useParams } from 'react-router';
 import { toast } from 'sonner';
 import { errorText } from '@/shared/api/errors';
 import { formatDateTime } from '@/shared/i18n/dates';
 import { Button } from '@/shared/ui/Button';
 import { cx } from '@/shared/ui/cx';
 import { ConfirmDialog } from '@/shared/ui/Dialog';
+import { LeaveGuard } from '@/shared/ui/LeaveGuard';
 import { ErrorState, Loading } from '@/shared/ui/states';
 import { MoveEndDialog, PublishDialog } from './PublishDialogs';
 import { StatusBadge } from './StatusBadge';
@@ -36,19 +37,11 @@ function Details({ survey }: { survey: Survey }) {
   const deleted = useRef(false);
   const close = useCloseSurvey(survey.id);
   const remove = useDeleteSurvey(survey.id);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !deleted.current && currentLocation.pathname !== nextLocation.pathname);
   const dismiss = () => setDialog(undefined);
   const onError = (error: unknown) => {
     toast.error(errorText(error));
     dismiss();
   };
-
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
 
   return (
     <>
@@ -124,9 +117,7 @@ function Details({ survey }: { survey: Survey }) {
           }
         />
       )}
-      {blocker.state === 'blocked' && (
-        <ConfirmDialog title={t('surveys.leaveTitle')} text={t('surveys.leaveText')} action={t('surveys.leave')} busy={false} onClose={blocker.reset} onConfirm={blocker.proceed} />
-      )}
+      <LeaveGuard dirty={dirty} released={deleted} />
     </>
   );
 }

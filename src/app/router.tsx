@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router';
+import { AnswerPage } from '@/features/answers/AnswerPage';
 import { InvitePage } from '@/features/auth/InvitePage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { OpenCompanyPage } from '@/features/auth/OpenCompanyPage';
@@ -9,6 +10,7 @@ import { HomePage } from '@/features/home/HomePage';
 import { DepartmentsPage } from '@/features/people/DepartmentsPage';
 import { MembersPage } from '@/features/people/MembersPage';
 import { TeamsPage } from '@/features/people/TeamsPage';
+import { PrivacyPage } from '@/features/privacy/PrivacyPage';
 import { InviteesTab } from '@/features/surveys/InviteesTab';
 import { JoinPage } from '@/features/surveys/JoinPage';
 import { QuestionsTab } from '@/features/surveys/QuestionsTab';
@@ -30,6 +32,7 @@ export const router = createBrowserRouter([
       { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/invite', element: <InvitePage /> },
       { path: '/join', element: <JoinPage /> },
+      { path: '/privacy', element: <PrivacyPage /> },
       {
         element: <RequireCompany />,
         children: [
@@ -37,6 +40,7 @@ export const router = createBrowserRouter([
             element: <AppShell />,
             children: [
               { path: '/', element: <HomePage /> },
+              { path: '/my-surveys/:surveyId', element: <AnswerPage /> },
               {
                 element: <RequirePermission permission={Permissions.manageSurveys} />,
                 children: [

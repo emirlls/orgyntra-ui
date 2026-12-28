@@ -7,6 +7,7 @@ import { useMembers, useUnits } from '@/features/people/peopleApi';
 import { useMySurveys } from '@/features/surveys/surveyApi';
 import { Permissions } from '@/shared/domain/permissions';
 import { formatDateTime } from '@/shared/i18n/dates';
+import { buttonClass } from '@/shared/ui/Button';
 import { ErrorState, Loading, Message, PageHeader } from '@/shared/ui/states';
 
 export function HomePage() {
@@ -34,10 +35,16 @@ function OpenSurveys() {
       <h2 className="mb-3 text-xl font-semibold">{t('home.openSurveys')}</h2>
       <ul className="space-y-3">
         {surveys.data.map((survey) => (
-          <li key={survey.id} className="rounded-xl border border-line bg-white p-5">
+          <li key={survey.id} className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-xl border border-line bg-white p-5">
+            <div className="min-w-0 flex-1 basis-64">
             <h3 className="text-lg font-semibold break-words">{survey.title}</h3>
             {survey.description && <p className="mt-1 max-w-2xl break-words whitespace-pre-line">{survey.description}</p>}
             <p className="mt-2 text-sm text-muted">{t('surveys.ends', { date: formatDateTime(survey.endsAt, i18n.language) })}</p>
+            {survey.hasAnswered && <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-cobalt-700"><Check className="size-5" aria-hidden />{t('home.answered')}</p>}
+            </div>
+            <Link to={`/my-surveys/${survey.id}`} aria-label={`${t(survey.hasAnswered ? 'answers.update' : 'home.answer')}: ${survey.title}`} className={buttonClass(survey.hasAnswered ? 'secondary' : 'primary')}>
+              {t(survey.hasAnswered ? 'answers.update' : 'home.answer')}
+            </Link>
           </li>
         ))}
       </ul>
