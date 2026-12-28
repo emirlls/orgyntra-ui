@@ -58,6 +58,17 @@ describe('the welcome page', () => {
     expect(calls.filter((call) => call.method !== 'GET')).toHaveLength(0);
   });
 
+  it('changes between the light and the dark theme and remembers the choice', async () => {
+    fakeApi(signUp(true));
+    const user = await open('/welcome');
+    await user.click(await screen.findByRole('button', { name: 'Koyu temaya geç' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(localStorage.getItem('orgyntra.theme')).toBe('dark');
+
+    await user.click(screen.getByRole('button', { name: 'Açık temaya geç' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+  });
+
   it('lets a visitor try the questions without sending anything, in both languages', async () => {
     const calls = fakeApi(signUp(true));
     const user = await open('/welcome');

@@ -3,16 +3,17 @@ import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { isSignUpOpen } from '@/features/auth/authApi';
-import { ThemeCard } from '@/features/insights/ThemeCard';
 import { useSession } from '@/shared/auth/session';
 import { buttonClass } from '@/shared/ui/Button';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { Logo } from '@/shared/ui/Logo';
+import { ThemeSwitch } from '@/shared/ui/ThemeSwitch';
 import { TilePattern } from '@/shared/ui/TilePattern';
 import { AnalysisStory } from './AnalysisStory';
+import { Audiences } from './Audiences';
 import { AnswerScreen, CompanyScreen, ReportScreen, SurveyScreen, ThemesScreen } from './GuideScreens';
+import { HeroCards } from './HeroCards';
 
-const Audiences = ['employees', 'peopleOps', 'management'] as const;
 const Steps = { prepare: CompanyScreen, publish: SurveyScreen, answer: AnswerScreen, read: ReportScreen, themes: ThemesScreen } satisfies Record<string, ComponentType>;
 const Promises = ['names', 'closing', 'texts', 'model'] as const;
 
@@ -22,59 +23,41 @@ const wide = 'mx-auto max-w-6xl px-6';
 export function WelcomePage() {
   const { t } = useTranslation();
   return (
-    <div className="min-h-dvh bg-white">
-      <div className="relative overflow-hidden bg-cobalt-900 text-white">
-        <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block"><TilePattern /></div>
-        <header className="relative">
-          <div className={`${wide} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5`}>
-            <Logo />
-            <nav aria-label={t('nav.label')} className="flex items-center gap-5 rounded-md bg-cobalt-900 lg:px-5 lg:py-2.5">
-              <Link to="/privacy" className="rounded text-sm font-medium text-white/85 underline-offset-4 hover:underline">{t('privacy.nav')}</Link>
-              <LanguageSwitch onDark />
-            </nav>
-          </div>
-        </header>
-        <div className={`${wide} relative pt-10 pb-16 lg:pt-24 lg:pb-32`}>
-          <div className="lg:w-[50%]">
-            <h1 className="text-4xl leading-[1.08] font-semibold sm:text-5xl lg:text-6xl">{t('welcome.title')}</h1>
+    <div className="min-h-dvh bg-surface">
+      <Top />
+      <div className="relative -mt-16 overflow-hidden bg-panel pt-16 text-white">
+        <div className="absolute inset-y-0 right-0 w-full opacity-30 [mask-image:linear-gradient(to_right,transparent,black_75%)] lg:w-3/4 lg:opacity-100"><TilePattern quiet /></div>
+        <div className={`${wide} relative grid items-center gap-12 pt-12 pb-12 lg:grid-cols-[1fr_1.05fr] lg:pt-14 lg:pb-16`}>
+          <div>
+            <h1 className="text-4xl leading-[1.08] font-semibold sm:text-5xl xl:text-6xl">{t('welcome.title')}</h1>
             <p className="mt-6 max-w-xl text-lg text-white/85">{t('welcome.text')}</p>
             <div className="mt-8"><Entrance /></div>
           </div>
-          <div className="absolute right-6 bottom-12 hidden w-[25rem] rounded-2xl bg-cobalt-100 p-3 text-ink lg:block">
-            <p className="px-2 pt-1 pb-3 font-semibold text-cobalt-900">{t('insights.name')}</p>
-            <ThemeCard theme={{ topic: 'WorkLifeBalance', sentiment: 'Positive', commentCount: 5, title: t('welcome.sample.flexTitle'), summary: t('welcome.sample.flexText') }} />
-          </div>
+          <div className="min-w-0"><HeroCards /></div>
         </div>
       </div>
 
       <main>
-        <section className={`${wide} py-16 lg:py-20`}>
-          <h2 className="text-3xl font-semibold">{t('welcome.useTitle')}</h2>
-          <dl className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
-            {Audiences.map((key) => (
-              <div key={key} className="border-t-2 border-turquoise pt-4">
-                <dt className="font-display text-xl font-semibold">{t(`welcome.use.${key}.title`)}</dt>
-                <dd className="mt-2">{t(`welcome.use.${key}.text`)}</dd>
-              </div>
-            ))}
-          </dl>
+        <section id="use" className={`${wide} scroll-mt-16 py-16 lg:py-24`}>
+          <h2 className="text-3xl font-semibold sm:text-4xl">{t('welcome.useTitle')}</h2>
+          <Audiences />
         </section>
 
-        <section className="overflow-hidden bg-cobalt-900 py-16 text-white lg:py-24">
+        <section id="ai" className="scroll-mt-16 overflow-hidden bg-panel py-16 text-white lg:py-24">
           <div className={wide}><AnalysisStory /></div>
         </section>
 
-        <section id="guide" className="bg-cobalt-50 py-16 lg:py-20">
+        <section id="guide" className="scroll-mt-16 bg-tint py-16 lg:py-24">
           <div className={wide}>
-            <h2 className="text-3xl font-semibold">{t('welcome.guideTitle')}</h2>
+            <h2 className="text-3xl font-semibold sm:text-4xl">{t('welcome.guideTitle')}</h2>
             <p className="mt-3 max-w-2xl text-lg">{t('welcome.guideText')}</p>
             <ol className="mt-12 space-y-14 lg:space-y-20">
               {(Object.keys(Steps) as (keyof typeof Steps)[]).map((key, index) => {
                 const Example = Steps[key];
                 return (
                   <li key={key} className="grid gap-6 lg:grid-cols-[20rem_1fr] lg:gap-14">
-                    <div>
-                      <span className="flex size-10 items-center justify-center rounded-full rounded-br-none bg-cobalt-700 font-display text-lg font-semibold text-white" aria-hidden>{index + 1}</span>
+                    <div className="self-start lg:sticky lg:top-28">
+                      <span className="flex size-10 items-center justify-center rounded-full rounded-br-none bg-primary font-display text-lg font-semibold text-white" aria-hidden>{index + 1}</span>
                       <h3 className="mt-4 text-2xl font-semibold">{t(`welcome.steps.${key}.title`)}</h3>
                       <p className="mt-2">{t(`welcome.steps.${key}.text`)}</p>
                     </div>
@@ -88,8 +71,8 @@ export function WelcomePage() {
 
         <section className={`${wide} grid gap-8 py-16 lg:grid-cols-[20rem_1fr] lg:gap-14 lg:py-20`}>
           <div>
-            <h2 className="text-3xl font-semibold">{t('welcome.trustTitle')}</h2>
-            <Link to="/privacy" className="mt-4 inline-block rounded font-semibold text-cobalt-700 underline underline-offset-4">{t('welcome.trustLink')}</Link>
+            <h2 className="text-3xl font-semibold sm:text-4xl">{t('welcome.trustTitle')}</h2>
+            <Link to="/privacy" className="mt-4 inline-block rounded font-semibold text-accent underline underline-offset-4">{t('welcome.trustLink')}</Link>
           </div>
           <div className="max-w-2xl">
             <ul className="list-disc space-y-3 pl-5 text-lg marker:text-turquoise">
@@ -99,14 +82,37 @@ export function WelcomePage() {
           </div>
         </section>
 
-        <section className="bg-cobalt-900 text-white">
-          <div className={`${wide} flex flex-wrap items-center justify-between gap-6 py-12`}>
-            <p className="max-w-xl font-display text-2xl font-semibold text-balance">{t('auth.panelTitle')}</p>
-            <Entrance />
+        <section className="px-3 pb-3 sm:px-6 sm:pb-6">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-panel text-white">
+            <div className="absolute inset-y-0 right-0 w-2/3 [mask-image:linear-gradient(to_right,transparent,black)]"><TilePattern quiet /></div>
+            <div className="relative px-6 py-14 sm:px-12 lg:py-20">
+              <p className="max-w-xl font-display text-3xl leading-tight font-semibold text-balance sm:text-4xl">{t('auth.panelTitle')}</p>
+              <div className="mt-8"><Entrance /></div>
+            </div>
           </div>
         </section>
       </main>
     </div>
+  );
+}
+
+/** Stays in sight; on a small screen without the links within the page. */
+function Top() {
+  const { t } = useTranslation();
+  const link = 'rounded text-sm font-medium text-white/85 transition-colors hover:text-white';
+  return (
+    <header className="sticky top-0 z-30 bg-panel/85 text-white backdrop-blur-md">
+      <div className={`${wide} flex h-16 items-center justify-between gap-6`}>
+        <Logo />
+        <nav data-jump aria-label={t('nav.label')} className="hidden gap-7 md:flex">
+          <a href="#use" className={link}>{t('welcome.navUse')}</a>
+          <a href="#ai" className={link}>{t('insights.name')}</a>
+          <a href="#guide" className={link}>{t('welcome.navGuide')}</a>
+          <Link to="/privacy" className={link}>{t('privacy.nav')}</Link>
+        </nav>
+        <div className="flex items-center gap-3"><ThemeSwitch onDark /><LanguageSwitch onDark /></div>
+      </div>
+    </header>
   );
 }
 

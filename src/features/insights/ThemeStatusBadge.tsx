@@ -3,8 +3,8 @@ import { cx } from '@/shared/ui/cx';
 import type { ThemeStatus } from './insightApi';
 
 const looks: Record<ThemeStatus, string> = {
-  Draft: 'border border-line bg-white text-muted',
-  Published: 'bg-cobalt-700 text-white',
+  Draft: 'border border-line bg-surface text-muted',
+  Published: 'bg-primary text-white',
   Rejected: 'bg-line/60 text-ink',
 };
 

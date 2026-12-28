@@ -27,7 +27,7 @@ export function SignUpPage() {
         />
       )}
       <p className="mt-8 text-muted">
-        {t('auth.haveAccount')} <Link to="/login" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('auth.login')}</Link>
+        {t('auth.haveAccount')} <Link to="/login" className="font-semibold text-accent underline underline-offset-4">{t('auth.login')}</Link>
       </p>
     </AuthLayout>
   );

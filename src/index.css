@@ -4,14 +4,11 @@
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
 
-  /* İznik tile: cobalt and turquoise on a white glaze, coral used sparingly. */
+  /* Fixed: İznik tile: cobalt and turquoise on a white glaze, coral used sparingly. */
   --color-cobalt-900: #17306b;
-  --color-cobalt-700: #24489c;
   --color-cobalt-100: #dde6f8;
-  --color-cobalt-50: #eff4fc;
   --color-turquoise: #23a6a8;
   --color-coral: #d9503f;
-  --color-coral-700: #b23a2b;
   /* Charts: an unhappy, an undecided and a happy answer. */
   --color-negative: #c94434;
   --color-neutral: #b4bfce;
@@ -19,10 +16,45 @@
   /* The same two on cobalt. */
   --color-negative-light: #ee7566;
   --color-positive-light: #8fb1f3;
+
+  /* Roles: what changes with the theme. */
   --color-glaze: #f5f8fb;
+  --color-surface: #ffffff;
+  --color-tint: #eff4fc;
+  --color-tint-strong: #dde6f8;
+  --color-panel: #17306b;
   --color-line: #d3dce8;
   --color-ink: #1a2438;
   --color-muted: #56637a;
+  --color-accent: #24489c;
+  --color-primary: #24489c;
+  --color-primary-hover: #17306b;
+  --color-danger: #b23a2b;
+  --color-error: #b23a2b;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* The same tiles at night. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-glaze: #0c1324;
+  --color-surface: #141d33;
+  --color-tint: #18233d;
+  --color-tint-strong: #1d2c50;
+  --color-panel: #13234c;
+  --color-line: #2c3956;
+  --color-ink: #e8edf7;
+  --color-muted: #a3b0c8;
+  --color-accent: #9dbbf6;
+  --color-primary: #3361c4;
+  --color-primary-hover: #4270d3;
+  --color-error: #f49a8d;
+  --color-negative: #cb4a3a;
+  --color-neutral: #55647f;
+  --color-positive: #3a6bd4;
 }
 
 @layer base {

@@ -47,7 +47,7 @@ export function QuestionField({ question, number, answer, missing, onChange }: P
             </p>
           </>
         )}
-        {missing && <p id={`${id}-missing`} className="mt-2 text-sm font-medium text-coral-700">{t('answers.missing')}</p>}
+        {missing && <p id={`${id}-missing`} className="mt-2 text-sm font-medium text-error">{t('answers.missing')}</p>}
         {!question.isRequired && !isText && !isEmpty(answer) && (
           <Button look="quiet" className="mt-1 -ml-4" onClick={() => onChange({ number: null, optionIds: [] })}>{t('answers.clear')}</Button>
         )}
@@ -124,17 +124,17 @@ interface ChoiceProps {
 const Choice = ({ name, checked, many, centered, label, onChange, children }: ChoiceProps) => (
   <label
     className={cx(
-      'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-4 py-2 font-medium break-words has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-turquoise',
+      'flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-2 font-medium break-words has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-turquoise',
       centered && 'justify-center text-lg',
-      !checked && 'border-line bg-white hover:border-cobalt-700',
-      checked && (centered ? 'border-cobalt-700 bg-cobalt-700 text-white' : 'border-cobalt-700 bg-cobalt-50'),
+      !checked && 'border-line bg-surface hover:border-accent',
+      checked && (centered ? 'border-accent bg-primary text-white' : 'border-accent bg-tint'),
     )}
   >
     <input
       type={many ? 'checkbox' : 'radio'}
       name={name}
       aria-label={label}
-      className={centered ? 'sr-only' : 'size-5 shrink-0 accent-cobalt-700 outline-none'}
+      className={centered ? 'sr-only' : 'size-5 shrink-0 accent-accent outline-none'}
       checked={checked}
       onChange={onChange}
     />

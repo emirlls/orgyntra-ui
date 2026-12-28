@@ -2,6 +2,7 @@ import type { tr } from './tr';
 
 export const en: typeof tr = {
   common: { cancel: 'Cancel', close: 'Close', save: 'Save', saved: 'Saved', loading: 'Loading', none: 'None', all: 'All', edit: 'Edit', delete: 'Delete', rename: 'Rename', name: 'Name' },
+  theme: { dark: 'Switch to the dark theme', light: 'Switch to the light theme' },
   nav: {
     label: 'Main menu', skip: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', switchCompany: 'Switch company', signOut: 'Sign out',
     home: 'Home', surveys: 'Surveys', reports: 'Reports', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company', auditLog: 'Audit log', platform: 'Platform', companies: 'Companies', backToCompany: 'Back to the company',
@@ -32,7 +33,9 @@ export const en: typeof tr = {
       peopleOps: { title: 'Human resources', text: 'Open a survey within minutes from ready-made questions. Invite the whole company, a team or single people.' },
       management: { title: 'Management', text: 'See in one report which topics go well, which need attention and how departments differ.' },
     },
+    navUse: 'What it is for', navGuide: 'How it is used', 
     ai: {
+      examples: 'Examples from the AI analysis',
       title: 'AI finds what scattered answers have in common',
       text: 'Each petal here is one written answer. Those that say something similar on a topic come together and enter the report as a short summary.',
       loneTitle: 'Answers on their own', loneText: 'If fewer than three people wrote about a topic, it does not enter the report. So what one person wrote does not stand out.',

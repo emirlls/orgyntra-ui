@@ -8,6 +8,7 @@ import { fullName } from '@/shared/domain/people';
 import { cx } from '@/shared/ui/cx';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { Logo } from '@/shared/ui/Logo';
+import { ThemeSwitch } from '@/shared/ui/ThemeSwitch';
 
 export interface NavItem {
   to: string;
@@ -25,15 +26,15 @@ export function Shell({ heading, items }: { heading: ReactNode; items: NavItem[]
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15.5rem_1fr]">
-      <a href="#content" className="sr-only z-50 rounded-md bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#content" className="sr-only z-50 rounded-lg bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t('nav.skip')}
       </a>
-      <aside className="flex flex-col bg-cobalt-900 text-white lg:sticky lg:top-0 lg:h-dvh">
-        <div className="flex h-16 items-center justify-between px-5">
+      <aside className="flex flex-col bg-panel text-white lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+        <div className="flex h-16 shrink-0 items-center justify-between px-5">
           <Logo />
           <button
             type="button"
-            className="-mr-2 rounded-md p-2 lg:hidden"
+            className="-mr-2 rounded-lg p-2 lg:hidden"
             aria-expanded={open}
             aria-controls="menu"
             aria-label={t(open ? 'nav.closeMenu' : 'nav.openMenu')}
@@ -44,7 +45,7 @@ export function Shell({ heading, items }: { heading: ReactNode; items: NavItem[]
         </div>
         <div id="menu" className={cx('flex-1 flex-col px-3 pb-4 lg:flex', open ? 'flex' : 'hidden')}>
           {heading}
-          <nav aria-label={t('nav.label')} className="mt-4 space-y-1">
+          <nav aria-label={t('nav.label')} className="mt-3 space-y-0.5">
             {items.map(({ to, icon: Icon, label, end }) => (
               <NavLink
                 key={to}
@@ -53,7 +54,7 @@ export function Shell({ heading, items }: { heading: ReactNode; items: NavItem[]
                 viewTransition
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  cx('flex items-center gap-3 rounded-md px-3 py-2.5 font-medium transition-colors', isActive ? 'bg-white text-cobalt-900' : 'text-white/85 hover:bg-white/10')
+                  cx('flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors', isActive ? 'bg-white/12 text-white [&>svg]:text-turquoise' : 'text-white/85 hover:bg-white/10')
                 }
               >
                 <Icon className="size-5" aria-hidden />
@@ -70,7 +71,7 @@ export function Shell({ heading, items }: { heading: ReactNode; items: NavItem[]
                 <LogOut className="size-4" aria-hidden />
                 {t('nav.signOut')}
               </button>
-              <LanguageSwitch onDark />
+              <div className="flex items-center gap-2"><ThemeSwitch onDark /><LanguageSwitch onDark /></div>
             </div>
           </div>
         </div>

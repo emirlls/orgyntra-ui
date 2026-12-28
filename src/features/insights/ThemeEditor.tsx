@@ -22,7 +22,7 @@ export function ThemeEditor({ theme }: { theme: Theme }) {
   const tell = (text: string) => ({ onSuccess: () => toast.success(text), onError: (error: unknown) => toast.error(errorText(error)) });
 
   return (
-    <li className="rounded-xl border border-line bg-white p-5">
+    <li className="rounded-2xl border border-line bg-surface p-5">
       <form
         aria-labelledby={heading}
         onSubmit={(event) => {

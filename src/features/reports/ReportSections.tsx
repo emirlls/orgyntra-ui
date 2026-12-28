@@ -26,7 +26,7 @@ export function ReportSections({ sections }: { sections: ReportSection[] }) {
               <a
                 href={`#${id}`}
                 aria-current={current === id ? 'location' : undefined}
-                className={cx('block border-b-3 py-3.5 font-semibold whitespace-nowrap transition-colors', current === id ? 'border-cobalt-700 text-cobalt-900' : 'border-transparent text-muted hover:text-ink')}
+                className={cx('block border-b-3 py-3.5 font-semibold whitespace-nowrap transition-colors', current === id ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-ink')}
               >
                 {label}
               </a>
@@ -35,7 +35,7 @@ export function ReportSections({ sections }: { sections: ReportSection[] }) {
         </ul>
       </nav>
       {sections.map(({ id, title, text, highlighted, content }) => (
-        <section key={id} id={id} className={cx('scroll-mt-20', highlighted ? 'mt-12 rounded-2xl bg-cobalt-100 p-5 sm:p-8' : 'mt-10')}>
+        <section key={id} id={id} className={cx('scroll-mt-20', highlighted ? 'mt-12 rounded-2xl bg-tint-strong p-5 sm:p-8' : 'mt-10')}>
           <h2 className="text-2xl font-semibold">{title}</h2>
           {text && <p className={cx('mt-1 max-w-2xl', highlighted ? 'text-ink/80' : 'text-muted')}>{text}</p>}
           {content && <div className="mt-5">{content}</div>}

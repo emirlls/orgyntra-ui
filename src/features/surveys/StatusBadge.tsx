@@ -3,8 +3,8 @@ import type { SurveyStatus } from '@/shared/domain/surveys';
 import { cx } from '@/shared/ui/cx';
 
 const looks: Record<SurveyStatus, string> = {
-  Draft: 'border border-line bg-white text-muted',
-  Published: 'bg-cobalt-700 text-white',
+  Draft: 'border border-line bg-surface text-muted',
+  Published: 'bg-primary text-white',
   Closed: 'bg-line/60 text-ink',
 };
 

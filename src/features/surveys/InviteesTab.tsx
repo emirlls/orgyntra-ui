@@ -49,10 +49,10 @@ function Everyone({ id, invitees: { everyoneId }, locked }: PartProps) {
   const invite = useInviteToSurvey(id);
   const remove = useRemoveInvitee(id);
   return (
-    <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-cobalt-50 p-4">
+    <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-tint p-4">
       <input
         type="checkbox"
-        className="mt-0.5 size-5 shrink-0 accent-cobalt-700"
+        className="mt-0.5 size-5 shrink-0 accent-accent"
         checked={everyoneId !== null}
         disabled={locked || invite.isPending || remove.isPending}
         onChange={() => (everyoneId ? remove.mutate(everyoneId, { onError }) : invite.mutate({ everyone: true }, { onError }))}

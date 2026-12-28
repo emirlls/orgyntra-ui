@@ -45,7 +45,7 @@ function Details({ survey }: { survey: Survey }) {
 
   return (
     <>
-      <Link to="/surveys" className="text-sm font-semibold text-cobalt-700 underline underline-offset-4">{t('surveys.back')}</Link>
+      <Link to="/surveys" className="text-sm font-semibold text-accent underline underline-offset-4">{t('surveys.back')}</Link>
       <header className="mt-3 mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-3xl font-semibold break-words">{survey.title}</h1>
@@ -72,7 +72,7 @@ function Details({ survey }: { survey: Survey }) {
 
       <nav aria-label={t('surveys.sections')} className="mb-8 flex gap-6 border-b border-line">
         {[{ to: `/surveys/${survey.id}`, label: t('surveys.questions') }, { to: `/surveys/${survey.id}/invitees`, label: t('surveys.invitees') }].map(({ to, label }) => (
-          <NavLink key={to} to={to} end className={({ isActive }) => cx('-mb-px border-b-3 px-1 py-2.5 font-semibold', isActive ? 'border-cobalt-700 text-cobalt-900' : 'border-transparent text-muted hover:text-ink')}>
+          <NavLink key={to} to={to} end className={({ isActive }) => cx('-mb-px border-b-3 px-1 py-2.5 font-semibold', isActive ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-ink')}>
             {label}
           </NavLink>
         ))}

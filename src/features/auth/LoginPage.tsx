@@ -17,10 +17,10 @@ export function LoginPage() {
   return (
     <AuthLayout title={t('auth.loginTitle')}>
       <LoginForm action={t('auth.login')} onSignedIn={() => void navigate(from, { replace: true })} />
-      <p className="mt-5"><Link to="/forgot-password" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('auth.forgot')}</Link></p>
+      <p className="mt-5"><Link to="/forgot-password" className="font-semibold text-accent underline underline-offset-4">{t('auth.forgot')}</Link></p>
       {signUp.data && (
         <p className="mt-8 text-muted">
-          {t('auth.noCompany')} <Link to="/sign-up" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('auth.openCompany')}</Link>
+          {t('auth.noCompany')} <Link to="/sign-up" className="font-semibold text-accent underline underline-offset-4">{t('auth.openCompany')}</Link>
         </p>
       )}
     </AuthLayout>

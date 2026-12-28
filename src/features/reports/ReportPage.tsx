@@ -25,7 +25,7 @@ function Results({ report }: { report: Report }) {
   const { title, endsAt, invitedCount, responseCount } = report;
   return (
     <>
-      <Link to="/reports" className="mb-4 inline-block rounded text-sm font-semibold text-cobalt-700 underline underline-offset-4">{t('reports.back')}</Link>
+      <Link to="/reports" className="mb-4 inline-block rounded text-sm font-semibold text-accent underline underline-offset-4">{t('reports.back')}</Link>
       <Banner title={title}>
         <p className="mt-2 text-white/80">{t('surveys.endDate', { date: formatDateTime(endsAt, i18n.language) })}</p>
         {responseCount > 0 && (
@@ -47,8 +47,8 @@ function Results({ report }: { report: Report }) {
       ) : (
         <>
           {report.isParticipationLow && (
-            <p className="mt-6 flex max-w-3xl gap-3 rounded-xl bg-coral/10 p-4">
-              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-coral-700" aria-hidden />
+            <p className="mt-6 flex max-w-3xl gap-3 rounded-2xl bg-coral/10 p-4">
+              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-error" aria-hidden />
               {t('reports.low')}
             </p>
           )}

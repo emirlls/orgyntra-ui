@@ -17,17 +17,17 @@ export function Dialog({ title, text, onClose, children }: Props) {
   return (
     <Radix.Root open onOpenChange={(open) => !open && onClose()}>
       <Radix.Portal>
-        <Radix.Overlay className="fixed inset-0 z-40 bg-cobalt-900/45" />
+        <Radix.Overlay className="fixed inset-0 z-40 bg-panel/45" />
         <Radix.Content
           {...(text ? {} : { 'aria-describedby': undefined })}
-          className="appear fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-white p-6 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[30rem] sm:-translate-1/2 sm:rounded-2xl"
+          className="appear fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-surface p-6 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[30rem] sm:-translate-1/2 sm:rounded-2xl"
         >
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
               <Radix.Title className="text-xl font-semibold">{title}</Radix.Title>
               {text && <Radix.Description className="mt-1.5 text-muted">{text}</Radix.Description>}
             </div>
-            <Radix.Close className="-mt-1 -mr-2 rounded-md p-2 text-muted hover:bg-glaze" aria-label={t('common.close')}>
+            <Radix.Close className="-mt-1 -mr-2 rounded-lg p-2 text-muted hover:bg-glaze" aria-label={t('common.close')}>
               <X className="size-5" aria-hidden />
             </Radix.Close>
           </div>

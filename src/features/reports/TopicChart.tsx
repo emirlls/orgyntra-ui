@@ -40,7 +40,7 @@ export function TopicChart({ topics }: { topics: TopicResult[] }) {
                   style={{ flex: `${topic[part]} 1 0` }}
                 >
                   {topic[part] / total(topic) >= 0.12 && share(topic[part], total(topic))}
-                  <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 rounded-md bg-ink px-2.5 py-1 whitespace-nowrap text-white group-hover:block">
+                  <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 rounded-lg bg-ink px-2.5 py-1 whitespace-nowrap text-surface group-hover:block">
                     {t('reports.answers', { count: topic[part] })}, {share(topic[part], total(topic))}
                   </span>
                 </span>
@@ -50,7 +50,7 @@ export function TopicChart({ topics }: { topics: TopicResult[] }) {
         ))}
       </ul>
       <details className="mt-5">
-        <summary className="w-fit cursor-pointer rounded font-semibold text-cobalt-700">{t('reports.asTable')}</summary>
+        <summary className="w-fit cursor-pointer rounded font-semibold text-accent">{t('reports.asTable')}</summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left">
             <thead className="border-b border-line text-sm text-muted">

@@ -1,5 +1,6 @@
 export const tr = {
   common: { cancel: 'Vazgeç', close: 'Kapat', save: 'Kaydet', saved: 'Kaydedildi', loading: 'Yükleniyor', none: 'Yok', all: 'Tümü', edit: 'Düzenle', delete: 'Sil', rename: 'Yeniden adlandır', name: 'Ad' },
+  theme: { dark: 'Koyu temaya geç', light: 'Açık temaya geç' },
   nav: {
     label: 'Ana menü', skip: 'İçeriğe geç', openMenu: 'Menüyü aç', closeMenu: 'Menüyü kapat', switchCompany: 'Şirket değiştir', signOut: 'Çıkış yap',
     home: 'Ana sayfa', surveys: 'Değerlendirmeler', reports: 'Raporlar', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket', auditLog: 'Denetim kaydı', platform: 'Platform yönetimi', companies: 'Şirketler', backToCompany: 'Şirkete dön',
@@ -30,7 +31,9 @@ export const tr = {
       peopleOps: { title: 'İnsan kaynakları', text: 'Hazır sorularla dakikalar içinde değerlendirme açar. Tüm şirketi, bir takımı veya tek tek kişileri davet eder.' },
       management: { title: 'Yönetim', text: 'Hangi konuların iyi gittiğini, hangilerinin ilgi beklediğini ve departmanlar arasındaki farkı tek raporda görür.' },
     },
+    navUse: 'Ne işe yarar', navGuide: 'Nasıl kullanılır', 
     ai: {
+      examples: 'Yapay zekâ analizinden örnekler',
       title: 'Yapay zekâ, dağınık yanıtlardaki ortak konuyu bulur',
       text: 'Buradaki her yaprak bir yazılı yanıt. Aynı konuda benzer şeyler yazanlar bir araya gelir ve rapora kısa bir özet olarak girer.',
       loneTitle: 'Tek kalan yanıtlar', loneText: 'Bir konuda en az üç kişi yazmadıysa o konu rapora girmez. Böylece tek kişinin yazdığı öne çıkmaz.',

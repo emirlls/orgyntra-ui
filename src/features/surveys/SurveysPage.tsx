@@ -27,10 +27,10 @@ export function SurveysPage() {
       ) : items.length === 0 ? (
         <Message title={t('surveys.emptyTitle')} text={t('surveys.emptyText')}>{create}</Message>
       ) : (
-        <ul className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
           {items.map((survey) => (
             <li key={survey.id}>
-              <Link to={`/surveys/${survey.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded py-4 transition-colors hover:text-cobalt-700">
+              <Link to={`/surveys/${survey.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded py-4 transition-colors hover:text-accent">
                 <span className="min-w-0 flex-1 basis-56">
                   <span className="block truncate font-semibold">{survey.title}</span>
                   <span className="block text-sm text-muted">
@@ -74,8 +74,8 @@ function CreateDialog({ onClose }: { onClose: () => void }) {
         <fieldset className="space-y-2">
           <legend className="mb-1.5 font-medium">{t('surveys.start')}</legend>
           {([true, false] as const).map((template) => (
-            <label key={String(template)} className="flex cursor-pointer items-start gap-3 rounded-md border border-line p-3 has-checked:border-cobalt-700 has-checked:bg-cobalt-50">
-              <input type="radio" name="start" className="mt-0.5 size-5 shrink-0 accent-cobalt-700" checked={useTemplate === template} onChange={() => setUseTemplate(template)} />
+            <label key={String(template)} className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-checked:border-accent has-checked:bg-tint">
+              <input type="radio" name="start" className="mt-0.5 size-5 shrink-0 accent-accent" checked={useTemplate === template} onChange={() => setUseTemplate(template)} />
               <span>
                 <span className="block font-medium">{t(template ? 'surveys.template' : 'surveys.blank')}</span>
                 <span className="block text-sm text-muted">{t(template ? 'surveys.templateText' : 'surveys.blankText')}</span>

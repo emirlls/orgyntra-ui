@@ -40,7 +40,7 @@ export function TeamsPage() {
                 <li key={team.id}>
                   <NavLink
                     to={`/teams/${team.id}`}
-                    className={({ isActive }) => cx('flex items-center justify-between gap-3 rounded-md px-3 py-2.5', isActive ? 'bg-cobalt-100 font-semibold text-cobalt-900' : 'hover:bg-cobalt-50')}
+                    className={({ isActive }) => cx('flex items-center justify-between gap-3 rounded-lg px-3 py-2.5', isActive ? 'bg-tint-strong font-semibold text-accent' : 'hover:bg-tint')}
                   >
                     <span className="truncate">{team.name}</span>
                     <span className="text-sm text-muted">{team.memberCount}</span>
@@ -89,7 +89,7 @@ function TeamDetails({ team, manage }: { team: Unit; manage: boolean }) {
       ) : people.length === 0 ? (
         <Message title={t('teams.nobodyTitle')} text={t('teams.nobodyText')} />
       ) : (
-        <ul className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
           {people.map((member) => (
             <li key={member.id} className="flex items-center gap-3 py-2.5">
               <span className="min-w-0 flex-1">

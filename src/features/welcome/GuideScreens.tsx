@@ -27,7 +27,7 @@ const Topics: TopicResult[] = [
 function Screen({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl bg-glaze shadow-[0_24px_60px_-28px] shadow-cobalt-900/45">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-cobalt-900 px-5 py-3 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-panel px-5 py-3 text-white">
         <p className="font-display font-semibold">{title}</p>
         {note}
       </div>

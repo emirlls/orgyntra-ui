@@ -3,13 +3,16 @@ import { noise } from './noise';
 const Columns = 8;
 const Rows = 12;
 
-const colors = ['#ffffff', '#23a6a8', '#ffffff', '#6f92dd'];
+const Vivid = ['#ffffff', '#23a6a8', '#ffffff', '#6f92dd'];
+/** Mostly tone on tone, to stand behind something else. */
+const Quiet = ['#ffffff14', '#ffffff1f', '#ffffff14', '#23a6a8b3', '#ffffff14', '#ffffff1f', '#6f92dd80'];
 
 /**
  * Identical petals: one says nothing, together they make the pattern. It is what the product does with
  * answers, so it stands on the pages where people decide whether to trust it. A piece turns when it is touched.
  */
-export function TilePattern() {
+export function TilePattern({ quiet }: { quiet?: boolean }) {
+  const colors = quiet ? Quiet : Vivid;
   return (
     <svg viewBox={`0 0 ${Columns} ${Rows}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
       {Array.from({ length: Columns * Rows }, (_, i) => {
@@ -17,7 +20,7 @@ export function TilePattern() {
         const y = Math.floor(i / Columns);
         // Around every second corner four pieces make a flower.
         const to = x % 2 === 0 ? (y % 2 === 0 ? 0 : 270) : y % 2 === 0 ? 90 : 180;
-        const block = Math.floor(x / 2) + Math.floor(y / 2);
+        const block = Math.floor(x / 2) + Math.floor(y / 2) * (quiet ? 3 : 1);
         const accent = Math.floor(x / 2) === 2 && Math.floor(y / 2) === 1;
         return (
           <g key={i} transform={`translate(${x} ${y})`}>

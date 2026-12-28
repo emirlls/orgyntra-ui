@@ -47,12 +47,12 @@ function OpenSurveys() {
       <h2 className="mb-3 text-xl font-semibold">{t('home.openSurveys')}</h2>
       <ul className="space-y-3">
         {surveys.data.map((survey) => (
-          <li key={survey.id} className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-xl border border-line bg-white p-5">
+          <li key={survey.id} className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-line bg-surface p-5">
             <div className="min-w-0 flex-1 basis-64">
             <h3 className="text-lg font-semibold break-words">{survey.title}</h3>
             {survey.description && <p className="mt-1 max-w-2xl break-words whitespace-pre-line">{survey.description}</p>}
             <p className="mt-2 text-sm text-muted">{t('surveys.ends', { date: formatDateTime(survey.endsAt, i18n.language) })}</p>
-            {survey.hasAnswered && <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-cobalt-700"><Check className="size-5" aria-hidden />{t('home.answered')}</p>}
+            {survey.hasAnswered && <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-accent"><Check className="size-5" aria-hidden />{t('home.answered')}</p>}
             </div>
             <Link to={`/my-surveys/${survey.id}`} aria-label={`${t(survey.hasAnswered ? 'answers.update' : 'home.answer')}: ${survey.title}`} className={buttonClass(survey.hasAnswered ? 'secondary' : 'primary')}>
               {t(survey.hasAnswered ? 'answers.update' : 'home.answer')}
@@ -73,7 +73,7 @@ function LatestReports() {
     <section className="mt-10">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-xl font-semibold">{t('home.latestReports')}</h2>
-        <Link to="/reports" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('reports.back')}</Link>
+        <Link to="/reports" className="font-semibold text-accent underline underline-offset-4">{t('reports.back')}</Link>
       </div>
       <ReportList reports={latest} />
     </section>
@@ -96,10 +96,10 @@ function Setup() {
   if (steps.every((step) => step.done)) return null;
 
   return (
-    <section className="mb-8 rounded-xl bg-cobalt-50 p-6">
+    <section className="mb-8 rounded-2xl bg-tint p-6">
       <h2 className="text-xl font-semibold">{t('home.setupTitle')}</h2>
       <p className="mt-1 text-muted">{t('home.setupText')}</p>
-      <ul className="mt-4 divide-y divide-cobalt-100">
+      <ul className="mt-4 divide-y divide-tint-strong">
         {steps.map(({ to, key, done }) => (
           <li key={key}>
             <Link to={to} className="flex items-center gap-4 rounded py-3.5">
@@ -108,9 +108,9 @@ function Setup() {
                 <span className="block text-sm text-muted">{t(`home.${key}Text`)}</span>
               </span>
               {done ? (
-                <span className="flex items-center gap-1.5 text-sm font-medium text-cobalt-700"><Check className="size-5" aria-hidden />{t('home.done')}</span>
+                <span className="flex items-center gap-1.5 text-sm font-medium text-accent"><Check className="size-5" aria-hidden />{t('home.done')}</span>
               ) : (
-                <ChevronRight className="size-5 text-cobalt-700" aria-hidden />
+                <ChevronRight className="size-5 text-accent" aria-hidden />
               )}
             </Link>
           </li>
