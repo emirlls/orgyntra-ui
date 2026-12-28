@@ -2,7 +2,7 @@ export const tr = {
   common: { cancel: 'Vazgeç', close: 'Kapat', save: 'Kaydet', saved: 'Kaydedildi', loading: 'Yükleniyor', none: 'Yok', all: 'Tümü', edit: 'Düzenle', delete: 'Sil', rename: 'Yeniden adlandır', name: 'Ad' },
   nav: {
     label: 'Ana menü', skip: 'İçeriğe geç', openMenu: 'Menüyü aç', closeMenu: 'Menüyü kapat', switchCompany: 'Şirket değiştir', signOut: 'Çıkış yap',
-    home: 'Ana sayfa', surveys: 'Değerlendirmeler', reports: 'Raporlar', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket',
+    home: 'Ana sayfa', surveys: 'Değerlendirmeler', reports: 'Raporlar', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket', auditLog: 'Denetim kaydı', platform: 'Platform yönetimi', companies: 'Şirketler', backToCompany: 'Şirkete dön',
   },
   roles: { CompanyAdmin: 'Şirket yöneticisi', PeopleOps: 'İnsan kaynakları', ReportViewer: 'Rapor okuyucu', Employee: 'Çalışan' },
   roleHints: {
@@ -77,6 +77,26 @@ export const tr = {
     waitingTitle: 'Analiz bekleniyor', failedTitle: 'Analiz tamamlanamadı', failedText: 'Üç deneme de başarısız oldu. Yeniden başlatırsanız analiz bu gece kaldığı yerden sürer.', restart: 'Analizi yeniden başlat', restarted: 'Analiz bu gece yeniden denenecek',
     emptyTitle: 'Ortak tema çıkmadı', emptyText: 'Bir tema için en az üç kişinin aynı konuda benzer yönde yazması gerekir.',
   },
+  audit: {
+    title: 'Denetim kaydı', text: 'Son bir yıldaki yönetim işlemleri. Değerlendirmelere kimin katıldığı kaydedilmez.', platformText: 'Platform yöneticilerinin son bir yıldaki işlemleri.', emptyTitle: 'Henüz kayıt yok', emptyText: 'Yönetim işlemleri burada görünür.',
+    someone: 'Adı bilinmeyen kişi', actors: { Platform: 'Platform yöneticisi', Automatic: 'Otomatik' },
+    actions: {
+      CompanyOpened: '{{subject}} şirketi açıldı', CompanyRenamed: 'Şirketin adı {{subject}} oldu', CompanySuspended: '{{subject}} şirketi kapatıldı', CompanyReopened: '{{subject}} şirketi yeniden açıldı',
+      MemberInvited: '{{subject}} davet edildi. Rol: {{role}}', InvitationResent: '{{subject}} için davet yeniden gönderildi', InvitationCancelled: '{{subject}} için davet iptal edildi', MemberJoined: 'Şirkete katıldı. Rol: {{role}}', MemberRoleChanged: '{{person}} için yeni rol: {{role}}', MemberMoved: '{{person}} için departman değişti', MemberRemoved: '{{person}} şirketten çıkarıldı',
+      DepartmentCreated: '{{subject}} departmanı eklendi', DepartmentRenamed: 'Bir departmanın adı {{subject}} oldu', DepartmentDeleted: '{{subject}} departmanı silindi',
+      TeamCreated: '{{subject}} takımı kuruldu', TeamRenamed: 'Bir takımın adı {{subject}} oldu', TeamDeleted: '{{subject}} takımı silindi', TeamMembersAdded: '{{subject}} takımına üye eklendi', TeamMemberRemoved: '{{person}}, {{subject}} takımından çıkarıldı',
+      SurveyCreated: '{{subject}}: taslak oluşturuldu', SurveyDeleted: '{{subject}}: taslak silindi', SurveyInviteesAdded: '{{subject}}: davetli eklendi', SurveyInviteeRemoved: '{{subject}}: bir davet kaldırıldı', SurveyLinkRenewed: '{{subject}}: davet bağlantısı oluşturuldu', SurveyLinkRemoved: '{{subject}}: davet bağlantısı kaldırıldı', SurveyPublished: '{{subject}}: yayınlandı', SurveyEndMoved: '{{subject}}: bitiş zamanı değişti', SurveyClosed: '{{subject}}: kapandı',
+      ThemePublished: '{{subject}}: bir tema yayınlandı', ThemeRejected: '{{subject}}: bir tema reddedildi veya yayından kaldırıldı', AnalysisRestarted: '{{subject}}: analiz yeniden başlatıldı',
+    },
+  },
+  platform: {
+    title: 'Şirketler', text: 'Şirketleri açın, kapatın ve kullanım sayılarını izleyin. Şirketlerin içindeki bilgiler burada görünmez.', open: 'Şirket aç', search: 'Şirket ara',
+    companies: 'Şirket', members: 'Üye', surveys: 'Değerlendirme', responses: 'Sonuçlanan yanıt', suspendedCount_one: '{{count}} tanesi kapalı', suspendedCount_other: '{{count}} tanesi kapalı',
+    emptyTitle: 'Henüz şirket yok', emptyText: 'İlk şirketi açın ve yöneticisini davet edin.', noMatchTitle: 'Eşleşen şirket yok', noMatchText: 'Aramayı değiştirin.',
+    openedAt: 'Açılış: {{date}}', suspendedAt: 'Kapatılma: {{date}}', suspended: 'Kapalı', nobody: 'Yöneticisi henüz katılmadı', memberCount_one: '{{count}} üye', memberCount_other: '{{count}} üye', surveyCount_one: '{{count}} değerlendirme', surveyCount_other: '{{count}} değerlendirme', responseCount_one: '{{count}} yanıt', responseCount_other: '{{count}} yanıt',
+    openTitle: 'Şirket aç', openText: 'İlk yöneticiye 7 gün geçerli bir davet bağlantısı göndeririz.', openAction: 'Aç ve davet gönder', adminEmail: 'Yöneticinin e-postası', invite: 'Yönetici davet et', inviteOf: '{{name}} için yönetici davet et', inviteTitle: '{{name}} için yönetici davet edin', inviteText: 'Yeni bağlantı 7 gün geçerlidir. Önceki davet geçersiz olur.',
+    suspend: 'Kapat', suspendOf: '{{name}} şirketini kapat', suspendTitle: '{{name}} kapatılsın mı?', suspendText: 'Üyeler şirkete giremez ve değerlendirmelere yanıt veremez. Veriler silinmez, şirketi istediğinizde yeniden açabilirsiniz.', suspendDone: 'Şirket kapatıldı', reopen: 'Yeniden aç', reopenOf: '{{name}} şirketini yeniden aç', reopened: 'Şirket yeniden açıldı',
+  },
   answers: {
     intro: 'Yanıtınız adınızla saklanmaz ve değerlendirme kapanana kadar güncelleyebilirsiniz.', updateText: 'Daha önce verdiğiniz yanıtları görüyorsunuz. Değiştirip yeniden gönderirseniz eskilerinin yerine geçer.',
     textHint: 'İsim ve sizi tanıtacak ayrıntı yazmayın.', missing: 'Bu soruyu yanıtlayın.', clear: 'Yanıtı temizle', many: 'Birden fazla seçebilirsiniz.',
@@ -87,7 +107,7 @@ export const tr = {
   privacy: {
     nav: 'Gizlilik', link: 'Yanıtlarım nasıl korunuyor?', title: 'Yanıtlarınız nasıl korunuyor?', text: 'Giriş yapmanız, yalnızca davetlilerin ve herkesin bir kez yanıt vermesi içindir. Yanıtınız adınızla birlikte gösterilmez. Yine de hiçbir yöntem kusursuz değildir, kalan riskleri de burada anlatıyoruz.',
     stored: { title: 'Ne saklanır?', noName: 'Adınız, e-postanız, IP adresiniz ve yanıt verdiğiniz saat yanıtınızla birlikte saklanmaz.', code: 'Değerlendirme açıkken yanıtınız, hesabınızdan üretilen gizli bir kodla saklanır. Yanıtınızı bu sayede güncelleyebilirsiniz. Kod her değerlendirmede farklıdır.', department: 'Varsa departmanınız yanıtınızla birlikte tutulur. Kapanışta 5’ten az yanıt gelen departmanlar diğerleriyle birleştirilir.', text: 'Yazılı yanıtlardaki üye adları, e-posta adresleri, telefon ve kimlik numaraları kaydedilmeden önce otomatik olarak silinir. Bu işlem her ayrıntıyı yakalayamayabilir.' },
-    seen: { title: 'Kim ne görür?', managers: 'Yöneticiler kimlerin davetli olduğunu ve toplam kaç kişinin yanıtladığını görür. Kimin yanıtladığını göremez.', report: 'Değerlendirme kapanmadan hiçbir sonuç gösterilmez.', comments: 'Yazdığınız metnin kendisi hiçbir role gösterilmez.', themes: 'Yazılı yanıtlardan yalnızca en az üç kişinin yazdığı ortak konuların özeti raporda yer alabilir. Özeti yayından önce yetkili bir kişi inceler.' },
+    seen: { title: 'Kim ne görür?', managers: 'Yöneticiler kimlerin davetli olduğunu ve toplam kaç kişinin yanıtladığını görür. Kimin yanıtladığını göremez.', report: 'Değerlendirme kapanmadan hiçbir sonuç gösterilmez.', comments: 'Yazdığınız metnin kendisi hiçbir role gösterilmez.', themes: 'Yazılı yanıtlardan yalnızca en az üç kişinin yazdığı ortak konuların özeti raporda yer alabilir. Özeti yayından önce yetkili bir kişi inceler.', log: 'Şirket yöneticisi, yönetim işlemlerinin kaydını görür. Bir değerlendirmeyi açmanız, bağlantıyla katılmanız veya yanıt vermeniz bu kayda yazılmaz.' },
     closing: { title: 'Kapanınca ne olur?', deleted: 'Yanıtlar soru bazında sayılara dönüşür. Kişi bazındaki kayıtlar, kodlar ve kodları üreten anahtar silinir.', noWay: 'Yazılı yanıtlar puanlardan ve departmandan ayrılıp karıştırılır. Bundan sonra yanıtınıza siz de ulaşamazsınız.', model: 'Yazılı yanıtları, bizim yönettiğimiz sunucuda çalışan bir yapay zekâ modeli konulara ayırır ve özetler. Metinler başka bir yapay zekâ şirketine gönderilmez.', comments: 'Yazılı yanıtların metni kapanıştan 90 gün sonra silinir. Yayınlanan özetler kalır.' },
     risks: { title: 'Kalan riskler', few: 'Sonuçlar katılım az olsa da gösterilir. Tek kişi yanıtladıysa sonuç o kişinin yanıtıdır, iki üç kişide tahmin etmek kolaydır.', same: 'Herkes bir soruya aynı yanıtı verdiyse toplu sonuç herkesin yanıtını açıklar.', style: 'Yazım tarzınız veya anlattığınız bir olay sizi ele verebilir.', admin: 'Değerlendirme açıkken hem sunucudaki anahtara hem veritabanına erişen bir teknik yönetici, yanıtı kişiyle eşleştirebilir.', backups: 'Günlük yedekler kapanıştan önceki durumu 14 gün boyunca içerir.', network: 'Site trafiği Cloudflare üzerinden geçer. Cloudflare trafiği ve IP adreslerini görebilir.' },
     advice: { title: 'Siz ne yapabilirsiniz?', names: 'Yazılı yanıtlarda isim, unvan ve tarih kullanmayın.', events: 'Yalnızca sizin bildiğiniz bir olayı anlatmak yerine genel durumu yazın.', optional: 'Emin olmadığınız isteğe bağlı soruları boş bırakın.' },
@@ -102,7 +122,7 @@ export const tr = {
     title: 'Departmanlar', text: 'Her üye en çok bir departmandadır. Raporlardaki kırılım bunlara göre yapılır.', create: 'Departman ekle', createTitle: 'Departman ekle', renameTitle: 'Departmanı yeniden adlandır', emptyTitle: 'Henüz departman yok', emptyText: 'Raporlarda kırılım görmek için departmanlarınızı ekleyin.', deleteTitle: '{{name}} silinsin mi?', deleteText: 'Üyeleri şirkette kalır ve departmansız görünür.', deleted: 'Departman silindi', renameOf: '{{name}} departmanını yeniden adlandır', deleteOf: '{{name}} departmanını sil',
   },
   company: { title: 'Şirket', text: 'Bu ad davetlerde ve değerlendirmelerde görünür.' },
-  noCompany: { title: 'Bir şirkete üye değilsiniz', text: 'Yöneticinizden {{email}} adresine davet bağlantısı isteyin.', platformTitle: 'Platform yöneticisi hesabı', platformText: 'Bu hesap şirketlerin içine giremez. Platform ekranları hazırlanıyor.' },
+  noCompany: { title: 'Bir şirkete üye değilsiniz', text: 'Yöneticinizden {{email}} adresine davet bağlantısı isteyin.', suspendedTitle: '{{company}} şu anda kapalı', suspendedText: 'Şirketinizin Orgyntra erişimi durduruldu. Verileriniz silinmedi; erişim yeniden açıldığında kaldığınız yerden devam edersiniz.' },
   notFound: { title: 'Bu sayfa yok', text: 'Adres değişmiş veya yanlış yazılmış olabilir.', home: 'Ana sayfaya git' },
   validation: { required: 'Bu alanı doldurun.', email: 'Geçerli bir e-posta yazın.', password: 'En az 10 karakter, bir küçük harf ve bir rakam kullanın.', companyName: 'En az 2 karakter yazın.' },
   errors: {

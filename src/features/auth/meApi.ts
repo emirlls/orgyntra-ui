@@ -9,7 +9,7 @@ export interface Me {
   name: string | null;
   surname: string | null;
   isPlatformAdmin: boolean;
-  companies: { id: string; name: string; role: Role }[];
+  companies: { id: string; name: string; role: Role; isSuspended: boolean }[];
 }
 
 export const meKey = ['me'] as const;
