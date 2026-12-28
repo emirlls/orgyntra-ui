@@ -27,7 +27,7 @@ function LogPage({ text, log }: { text: string; log: ReturnType<typeof useAuditL
       ) : entries.length === 0 ? (
         <Message title={t('audit.emptyTitle')} text={t('audit.emptyText')} />
       ) : (
-        <ol className="divide-y divide-line border-y border-line">
+        <ol className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
           {entries.map((entry) => <Entry key={entry.id} entry={entry} />)}
         </ol>
       )}

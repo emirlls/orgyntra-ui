@@ -157,7 +157,7 @@ function Questions({ survey }: { survey: Survey }) {
     <>
       {survey.description && <p className="mb-6 max-w-2xl whitespace-pre-line">{survey.description}</p>}
       <p className="mb-6 text-muted">{t('surveys.locked')}</p>
-      <ol className="divide-y divide-line border-y border-line">
+      <ol className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
         {survey.questions.map((question, index) => (
           <li key={question.id} className="flex gap-4 py-4">
             <span className="w-6 shrink-0 text-right font-semibold text-muted">{index + 1}</span>

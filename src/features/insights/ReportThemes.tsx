@@ -4,7 +4,7 @@ import { useCan } from '@/features/company/companyApi';
 import { Permissions } from '@/shared/domain/permissions';
 import { buttonClass } from '@/shared/ui/Button';
 import type { AnalysisStatus, Theme } from './insightApi';
-import { ThemeSubject } from './ThemeSubject';
+import { ThemeCard } from './ThemeCard';
 
 interface Props {
   surveyId: string;
@@ -22,14 +22,8 @@ export function ReportThemes({ surveyId, analysis, themes, toReview }: Props) {
       {themes.length === 0 ? (
         <p className="max-w-2xl">{t(toReview > 0 ? 'insights.undecided' : analysis === 'Completed' ? 'insights.noneShown' : `insights.${analysis}`)}</p>
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
-          {themes.map((theme) => (
-            <li key={theme.id} className="py-5">
-              <h3 className="text-lg font-semibold break-words">{theme.title}</h3>
-              <p className="mt-1 max-w-2xl break-words">{theme.summary}</p>
-              <div className="mt-2.5"><ThemeSubject theme={theme} /></div>
-            </li>
-          ))}
+        <ul className="grid gap-3 md:grid-cols-2 md:[&>li:first-child:nth-last-child(odd)]:col-span-2">
+          {themes.map((theme) => <li key={theme.id}><ThemeCard theme={theme} /></li>)}
         </ul>
       )}
       {review && (toReview > 0 || analysis !== 'Waiting') && (

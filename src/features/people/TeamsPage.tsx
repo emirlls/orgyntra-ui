@@ -89,7 +89,7 @@ function TeamDetails({ team, manage }: { team: Unit; manage: boolean }) {
       ) : people.length === 0 ? (
         <Message title={t('teams.nobodyTitle')} text={t('teams.nobodyText')} />
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
           {people.map((member) => (
             <li key={member.id} className="flex items-center gap-3 py-2.5">
               <span className="min-w-0 flex-1">

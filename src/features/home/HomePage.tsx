@@ -9,8 +9,9 @@ import { ReportList } from '@/features/reports/ReportList';
 import { useMySurveys } from '@/features/surveys/surveyApi';
 import { Permissions } from '@/shared/domain/permissions';
 import { formatDateTime } from '@/shared/i18n/dates';
+import { Banner } from '@/shared/ui/Banner';
 import { buttonClass } from '@/shared/ui/Button';
-import { ErrorState, Loading, Message, PageHeader } from '@/shared/ui/states';
+import { ErrorState, Loading, Message } from '@/shared/ui/states';
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -19,12 +20,19 @@ export function HomePage() {
   const viewReports = useCan(Permissions.viewReports);
   return (
     <>
-      <PageHeader title={t('home.hello', { name: me?.name ?? '' })} />
+      <div className="mb-8"><Banner title={t('home.hello', { name: me?.name ?? '' })}><Waiting /></Banner></div>
       {manage && <Setup />}
       <OpenSurveys />
       {viewReports && <LatestReports />}
     </>
   );
+}
+
+/** Room for the line is kept, so the page does not jump once it is known. */
+function Waiting() {
+  const { t } = useTranslation();
+  const waiting = useMySurveys().data?.filter((survey) => !survey.hasAnswered).length;
+  return <p className="mt-3 min-h-7 text-lg text-white/85">{waiting !== undefined && t('home.waiting', { count: waiting })}</p>;
 }
 
 /** Surveys this member may answer now. */

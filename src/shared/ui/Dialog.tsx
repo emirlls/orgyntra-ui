@@ -20,7 +20,7 @@ export function Dialog({ title, text, onClose, children }: Props) {
         <Radix.Overlay className="fixed inset-0 z-40 bg-cobalt-900/45" />
         <Radix.Content
           {...(text ? {} : { 'aria-describedby': undefined })}
-          className="fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-white p-6 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[30rem] sm:-translate-1/2 sm:rounded-2xl"
+          className="appear fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-white p-6 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[30rem] sm:-translate-1/2 sm:rounded-2xl"
         >
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>

@@ -1,14 +1,13 @@
+import { noise } from './noise';
+
 const Columns = 8;
 const Rows = 12;
-
-/** Repeatable "random", so server, client and screenshots agree. */
-const noise = (n: number) => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
 
 const colors = ['#ffffff', '#23a6a8', '#ffffff', '#6f92dd'];
 
 /**
  * Identical petals: one says nothing, together they make the pattern. It is what the product does with
- * answers, so it stands on the pages where people decide whether to trust it.
+ * answers, so it stands on the pages where people decide whether to trust it. A piece turns when it is touched.
  */
 export function TilePattern() {
   return (
@@ -26,7 +25,7 @@ export function TilePattern() {
               className="tile"
               style={{ '--to': `${to}deg`, '--from': `${to + 90 * (1 + Math.floor(noise(i) * 3))}deg`, '--delay': `${noise(i + 99) * 0.5}s` } as React.CSSProperties}
             >
-              <rect width="1" height="1" fill="none" />
+              <rect width="1" height="1" fill="none" pointerEvents="all" />
               <path d="M0.98 0.98A0.94 0.94 0 0 1 0.04 0.04A0.94 0.94 0 0 1 0.98 0.98Z" fill={accent ? '#d9503f' : colors[block % colors.length]} />
             </g>
           </g>

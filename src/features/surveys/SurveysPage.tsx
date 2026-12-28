@@ -27,10 +27,10 @@ export function SurveysPage() {
       ) : items.length === 0 ? (
         <Message title={t('surveys.emptyTitle')} text={t('surveys.emptyText')}>{create}</Message>
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line rounded-xl border border-line bg-white px-4 sm:px-5">
           {items.map((survey) => (
             <li key={survey.id}>
-              <Link to={`/surveys/${survey.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded px-2 py-3.5 hover:bg-cobalt-50">
+              <Link to={`/surveys/${survey.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded py-4 transition-colors hover:text-cobalt-700">
                 <span className="min-w-0 flex-1 basis-56">
                   <span className="block truncate font-semibold">{survey.title}</span>
                   <span className="block text-sm text-muted">

@@ -16,6 +16,9 @@
   --color-negative: #c94434;
   --color-neutral: #b4bfce;
   --color-positive: #2f62c9;
+  /* The same two on cobalt. */
+  --color-negative-light: #ee7566;
+  --color-positive-light: #8fb1f3;
   --color-glaze: #f5f8fb;
   --color-line: #d3dce8;
   --color-ink: #1a2438;
@@ -44,10 +47,45 @@
   }
 }
 
-/* Every piece starts turned at random and settles into the shared pattern, once. */
+/*
+ * Motion. Things move once, when they come into view (useSeen), or because somebody touched them.
+ * Whoever asked for less motion, and paper, get the finished picture.
+ */
+
+/* Every piece starts turned at random and settles into the shared pattern. */
 @keyframes settle {
   from {
     transform: rotate(var(--from));
+  }
+}
+
+/* A flower opens petal by petal. */
+@keyframes bloom {
+  from {
+    transform: rotate(var(--from)) scale(0);
+  }
+}
+
+/* Single answers lie about and then find those that say the same. */
+@keyframes gather {
+  0%,
+  20% {
+    transform: translate(var(--x), var(--y)) rotate(var(--from)) scale(0.6);
+    fill: #ffffff;
+  }
+}
+
+/* Clipped and not scaled, so numbers inside a bar keep their shape. */
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 
@@ -55,11 +93,63 @@
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(var(--to));
-  animation: settle 1.4s cubic-bezier(0.3, 0, 0.1, 1) var(--delay) backwards;
+  transition: rotate 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.petal,
+.petal-gather {
+  transform: rotate(var(--to));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-jump]) {
+    scroll-behavior: smooth;
+  }
+
+  .tile {
+    animation: settle 1.4s cubic-bezier(0.3, 0, 0.1, 1) var(--delay) backwards;
+  }
+
+  .tile:hover {
+    rotate: 90deg;
+    transition-duration: 0.25s;
+  }
+
+  .petal {
+    animation: bloom 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+  }
+
+  .petal-gather {
+    animation: gather 2s cubic-bezier(0.5, 0, 0.1, 1) var(--delay) backwards;
+  }
+
+  .grow {
+    animation: grow 0.9s cubic-bezier(0.3, 0, 0.1, 1) var(--delay, 0s) backwards;
+  }
+
+  .appear {
+    animation: appear 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s) backwards;
+  }
+
+  [data-seen='false'] :is(.petal, .petal-gather, .grow) {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .tile,
+  .petal,
+  .petal-gather,
+  .grow,
+  .appear {
     animation: none;
   }
 }

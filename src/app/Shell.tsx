@@ -50,9 +50,10 @@ export function Shell({ heading, items }: { heading: ReactNode; items: NavItem[]
                 key={to}
                 to={to}
                 end={end}
+                viewTransition
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  cx('flex items-center gap-3 rounded-md px-3 py-2.5 font-medium', isActive ? 'bg-white text-cobalt-900' : 'text-white/85 hover:bg-white/10')
+                  cx('flex items-center gap-3 rounded-md px-3 py-2.5 font-medium transition-colors', isActive ? 'bg-white text-cobalt-900' : 'text-white/85 hover:bg-white/10')
                 }
               >
                 <Icon className="size-5" aria-hidden />

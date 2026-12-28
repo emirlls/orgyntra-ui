@@ -3,11 +3,13 @@ import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { isSignUpOpen } from '@/features/auth/authApi';
+import { ThemeCard } from '@/features/insights/ThemeCard';
 import { useSession } from '@/shared/auth/session';
 import { buttonClass } from '@/shared/ui/Button';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { Logo } from '@/shared/ui/Logo';
 import { TilePattern } from '@/shared/ui/TilePattern';
+import { AnalysisStory } from './AnalysisStory';
 import { AnswerScreen, CompanyScreen, ReportScreen, SurveyScreen, ThemesScreen } from './GuideScreens';
 
 const Audiences = ['employees', 'peopleOps', 'management'] as const;
@@ -22,7 +24,7 @@ export function WelcomePage() {
   return (
     <div className="min-h-dvh bg-white">
       <div className="relative overflow-hidden bg-cobalt-900 text-white">
-        <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block"><TilePattern /></div>
+        <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block"><TilePattern /></div>
         <header className="relative">
           <div className={`${wide} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5`}>
             <Logo />
@@ -32,11 +34,15 @@ export function WelcomePage() {
             </nav>
           </div>
         </header>
-        <div className={`${wide} relative pt-10 pb-16 lg:pt-20 lg:pb-28`}>
-          <div className="lg:w-[52%]">
-            <h1 className="text-4xl leading-[1.1] font-semibold sm:text-5xl">{t('welcome.title')}</h1>
+        <div className={`${wide} relative pt-10 pb-16 lg:pt-24 lg:pb-32`}>
+          <div className="lg:w-[50%]">
+            <h1 className="text-4xl leading-[1.08] font-semibold sm:text-5xl lg:text-6xl">{t('welcome.title')}</h1>
             <p className="mt-6 max-w-xl text-lg text-white/85">{t('welcome.text')}</p>
             <div className="mt-8"><Entrance /></div>
+          </div>
+          <div className="absolute right-6 bottom-12 hidden w-[25rem] rounded-2xl bg-cobalt-100 p-3 text-ink lg:block">
+            <p className="px-2 pt-1 pb-3 font-semibold text-cobalt-900">{t('insights.name')}</p>
+            <ThemeCard theme={{ topic: 'WorkLifeBalance', sentiment: 'Positive', commentCount: 5, title: t('welcome.sample.flexTitle'), summary: t('welcome.sample.flexText') }} />
           </div>
         </div>
       </div>
@@ -52,6 +58,10 @@ export function WelcomePage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="overflow-hidden bg-cobalt-900 py-16 text-white lg:py-24">
+          <div className={wide}><AnalysisStory /></div>
         </section>
 
         <section id="guide" className="bg-cobalt-50 py-16 lg:py-20">

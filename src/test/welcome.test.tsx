@@ -47,6 +47,17 @@ describe('the welcome page', () => {
     expect(screen.queryByRole('link', { name: 'Giriş yap' })).not.toBeInTheDocument();
   });
 
+  it('lets a visitor decide about a summary of the AI without sending anything', async () => {
+    const calls = fakeApi(signUp(true));
+    const user = await open('/welcome');
+    expect(await screen.findByRole('heading', { level: 2, name: /^Yapay zekâ/ })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Yayınla' }));
+    expect(screen.getByRole('button', { name: 'Yayınla' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Yayından kaldır' }));
+    expect(screen.getByText('Yayında değil')).toBeVisible();
+    expect(calls.filter((call) => call.method !== 'GET')).toHaveLength(0);
+  });
+
   it('lets a visitor try the questions without sending anything, in both languages', async () => {
     const calls = fakeApi(signUp(true));
     const user = await open('/welcome');

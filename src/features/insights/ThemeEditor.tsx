@@ -3,16 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { errorText } from '@/shared/api/errors';
 import { Button } from '@/shared/ui/Button';
-import { cx } from '@/shared/ui/cx';
 import { Input, Textarea } from '@/shared/ui/Field';
-import { ThemeLimits, usePublishTheme, useRejectTheme, type Theme, type ThemeStatus } from './insightApi';
+import { ThemeLimits, usePublishTheme, useRejectTheme, type Theme } from './insightApi';
+import { ThemeStatusBadge } from './ThemeStatusBadge';
 import { ThemeSubject } from './ThemeSubject';
-
-const looks: Record<ThemeStatus, string> = {
-  Draft: 'border border-line bg-white text-muted',
-  Published: 'bg-cobalt-700 text-white',
-  Rejected: 'bg-line/60 text-ink',
-};
 
 /** One theme and the decision about it. What is published is the text in the fields. */
 export function ThemeEditor({ theme }: { theme: Theme }) {
@@ -39,7 +33,7 @@ export function ThemeEditor({ theme }: { theme: Theme }) {
         <h2 id={heading} className="sr-only">{theme.title}</h2>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <ThemeSubject theme={theme} />
-          <span className={cx('rounded-full px-3 py-0.5 text-sm font-medium', looks[theme.status])}>{t(`insights.status.${theme.status}`)}</span>
+          <ThemeStatusBadge status={theme.status} />
         </div>
         <div className="space-y-4">
           <Input label={t('insights.titleField')} value={title} maxLength={ThemeLimits.title} onChange={(e) => setTitle(e.target.value)} />

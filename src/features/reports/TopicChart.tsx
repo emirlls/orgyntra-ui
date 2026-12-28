@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNumbers } from '@/shared/i18n/numbers';
 import { cx } from '@/shared/ui/cx';
+import { useSeen } from '@/shared/ui/useSeen';
 import type { TopicResult } from './reportApi';
 
 const Parts = ['negative', 'neutral', 'positive'] as const;
@@ -10,6 +12,7 @@ const fills = { negative: 'bg-negative text-white', neutral: 'bg-neutral text-in
 export function TopicChart({ topics }: { topics: TopicResult[] }) {
   const { t } = useTranslation();
   const { share, score } = useNumbers();
+  const seen = useSeen<HTMLUListElement>();
   const sorted = [...topics].sort((a, b) => b.average - a.average);
   const total = (topic: TopicResult) => topic.negative + topic.neutral + topic.positive;
   return (
@@ -17,8 +20,8 @@ export function TopicChart({ topics }: { topics: TopicResult[] }) {
       <ul className="mb-5 flex flex-wrap gap-x-6 gap-y-1 text-sm" aria-hidden>
         {Parts.map((part) => <li key={part} className="flex items-center gap-2"><span className={cx('size-3 rounded-sm', fills[part])} />{t(`reports.${part}`)}</li>)}
       </ul>
-      <ul className="space-y-4">
-        {sorted.map((topic) => (
+      <ul {...seen} className="space-y-4">
+        {sorted.map((topic, index) => (
           <li key={topic.topic} className="grid items-center gap-x-6 gap-y-1.5 sm:grid-cols-[15rem_1fr]">
             <span className="flex items-baseline justify-between gap-3">
               <span className="font-medium">{t(`surveys.topics.${topic.topic}`)}</span>
@@ -27,12 +30,13 @@ export function TopicChart({ topics }: { topics: TopicResult[] }) {
             <div
               role="img"
               aria-label={Parts.map((part) => `${t(`reports.${part}`)}: ${share(topic[part], total(topic))}`).join(', ')}
-              className="flex h-6 gap-0.5"
+              className="grow flex h-7 gap-0.5"
+              style={{ '--delay': `${index * 0.05}s` } as CSSProperties}
             >
               {Parts.filter((part) => topic[part] > 0).map((part) => (
                 <span
                   key={part}
-                  className={cx('group relative flex min-w-1 items-center justify-center text-sm font-medium first:rounded-l last:rounded-r', fills[part])}
+                  className={cx('group relative flex min-w-1 items-center justify-center text-sm font-medium first:rounded-l-md last:rounded-r-md', fills[part])}
                   style={{ flex: `${topic[part]} 1 0` }}
                 >
                   {topic[part] / total(topic) >= 0.12 && share(topic[part], total(topic))}

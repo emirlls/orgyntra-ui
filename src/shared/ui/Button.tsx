@@ -15,7 +15,7 @@ const looks: Record<Look, string> = {
 
 export const buttonClass = (look: Look, className?: string) =>
   cx(
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold whitespace-nowrap disabled:opacity-55',
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold whitespace-nowrap transition duration-150 not-disabled:active:scale-[0.97] disabled:opacity-55',
     looks[look],
     className,
   );

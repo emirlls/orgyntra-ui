@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { QuestionField } from '@/features/answers/QuestionField';
 import type { Answer } from '@/features/answers/answerApi';
 import { ThemeSubject } from '@/features/insights/ThemeSubject';
-import type { Theme } from '@/features/insights/insightApi';
+import type { ThemeStatus } from '@/features/insights/insightApi';
+import { ThemeStatusBadge } from '@/features/insights/ThemeStatusBadge';
 import type { TopicResult } from '@/features/reports/reportApi';
 import { TopicChart } from '@/features/reports/TopicChart';
 import { StatusBadge } from '@/features/surveys/StatusBadge';
 import type { Question } from '@/features/surveys/surveyApi';
+import { Button } from '@/shared/ui/Button';
 
 /*
  * The parts of the real screens with made-up answers, not pictures of them: they follow the language and
@@ -21,16 +23,10 @@ const Topics: TopicResult[] = [
   { topic: 'Career', average: 2.6, negative: 20, neutral: 12, positive: 9 },
 ];
 
-const theme = (id: 'teamwork' | 'career', rest: Pick<Theme, 'topic' | 'sentiment' | 'commentCount'>) => ({ id, ...rest });
-const Themes = [
-  theme('teamwork', { topic: 'Teamwork', sentiment: 'Positive', commentCount: 7 }),
-  theme('career', { topic: 'Career', sentiment: 'Negative', commentCount: 6 }),
-];
-
 /** A window on one screen of the product. */
 function Screen({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-glaze">
+    <div className="overflow-hidden rounded-2xl bg-glaze shadow-[0_24px_60px_-28px] shadow-cobalt-900/45">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-cobalt-900 px-5 py-3 text-white">
         <p className="font-display font-semibold">{title}</p>
         {note}
@@ -117,19 +113,21 @@ export function ReportScreen() {
   );
 }
 
+/** A draft that can be decided about, as in the real review. */
 export function ThemesScreen() {
   const { t } = useTranslation();
+  const [status, setStatus] = useState<ThemeStatus>('Draft');
+  const isPublished = status === 'Published';
   return (
-    <Screen title={t('insights.title')}>
-      <ul className="divide-y divide-line">
-        {Themes.map(({ id, ...rest }) => (
-          <li key={id} className="py-5 first:pt-0 last:pb-0">
-            <h4 className="font-display text-lg font-semibold">{t(`welcome.sample.${id}Title`)}</h4>
-            <p className="mt-1 mb-2.5">{t(`welcome.sample.${id}Text`)}</p>
-            <ThemeSubject theme={rest} />
-          </li>
-        ))}
-      </ul>
+    <Screen title={t('insights.reviewTitle')} note={<ThemeStatusBadge status={status} />}>
+      <h4 className="font-display text-lg font-semibold">{t('welcome.sample.toolsTitle')}</h4>
+      <p className="mt-1 mb-2.5">{t('welcome.sample.toolsText')}</p>
+      <ThemeSubject theme={{ topic: 'Tools', sentiment: 'Negative', commentCount: 4 }} />
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Button disabled={isPublished} onClick={() => setStatus('Published')}>{t('insights.publish')}</Button>
+        <Button look="secondary" disabled={status === 'Rejected'} onClick={() => setStatus('Rejected')}>{t(isPublished ? 'insights.withdraw' : 'insights.reject')}</Button>
+      </div>
+      <p className="mt-6 text-sm text-muted">{t('welcome.tryIt')}</p>
     </Screen>
   );
 }
