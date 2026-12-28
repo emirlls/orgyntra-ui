@@ -21,6 +21,7 @@ import { JoinPage } from '@/features/surveys/JoinPage';
 import { QuestionsTab } from '@/features/surveys/QuestionsTab';
 import { SurveyPage } from '@/features/surveys/SurveyPage';
 import { SurveysPage } from '@/features/surveys/SurveysPage';
+import { WelcomePage } from '@/features/welcome/WelcomePage';
 import { Permissions } from '@/shared/domain/permissions';
 import { AppShell } from './AppShell';
 import { RequireCompany, RequirePermission, RequirePlatformAdmin } from './guards';
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
   {
     errorElement: <RouteErrorPage />,
     children: [
+      { path: '/welcome', element: <WelcomePage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/sign-up', element: <SignUpPage /> },
       { path: '/open-company', element: <OpenCompanyPage /> },

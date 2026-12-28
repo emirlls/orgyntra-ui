@@ -54,7 +54,7 @@ export function MembersPage() {
       ) : (
         <>
           <p className="mb-2 text-sm text-muted" role="status">{t('members.count', { count: members.data.pages[0]?.totalCount ?? 0 })}</p>
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
             {people.map((member) => (
               <li key={member.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3 md:grid-cols-[1.3fr_1fr_1fr_5.5rem]">
                 <span className="min-w-0">

@@ -118,7 +118,7 @@ interface QuestionProps {
 function QuestionEditor({ question, number, isLast, autoFocus, textError, optionsError, onChange, onMove, onDelete }: QuestionProps) {
   const { t } = useTranslation();
   return (
-    <li className="rounded-xl border border-line bg-white p-4 sm:p-5">
+    <li className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between">
         <h3 className="font-semibold">{t('surveys.question', { number })}</h3>
         <div className="-mr-2 flex">
@@ -142,7 +142,7 @@ function QuestionEditor({ question, number, isLast, autoFocus, textError, option
           <Textarea label={t('surveys.options')} hint={t('surveys.optionsHint')} rows={4} value={question.options} error={optionsError && t(optionsError as 'surveys.optionsInvalid')} onChange={(event) => onChange({ options: event.target.value })} />
         )}
         <label className="flex w-fit cursor-pointer items-center gap-3">
-          <input type="checkbox" className="size-5 shrink-0 accent-cobalt-700" checked={question.isRequired} onChange={(event) => onChange({ isRequired: event.target.checked })} />
+          <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={question.isRequired} onChange={(event) => onChange({ isRequired: event.target.checked })} />
           {t('surveys.required')}
         </label>
       </div>
@@ -157,7 +157,7 @@ function Questions({ survey }: { survey: Survey }) {
     <>
       {survey.description && <p className="mb-6 max-w-2xl whitespace-pre-line">{survey.description}</p>}
       <p className="mb-6 text-muted">{t('surveys.locked')}</p>
-      <ol className="divide-y divide-line border-y border-line">
+      <ol className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
         {survey.questions.map((question, index) => (
           <li key={question.id} className="flex gap-4 py-4">
             <span className="w-6 shrink-0 text-right font-semibold text-muted">{index + 1}</span>

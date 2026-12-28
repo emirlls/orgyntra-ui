@@ -1,7 +1,7 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { cx } from './cx';
 
-const control = 'min-h-11 w-full rounded-md border bg-white px-3 text-ink placeholder:text-muted/70 disabled:bg-glaze';
+const control = 'min-h-11 w-full rounded-lg border bg-surface px-3 text-ink placeholder:text-muted/70 disabled:bg-glaze';
 
 interface FieldProps {
   label: string;
@@ -15,7 +15,7 @@ function Wrapper({ id, label, hint, error, children }: FieldProps & { id: string
       <label htmlFor={id} className="mb-1.5 block font-medium">{label}</label>
       {children}
       {error ? (
-        <p id={`${id}-note`} className="mt-1.5 text-sm font-medium text-coral-700">{error}</p>
+        <p id={`${id}-note`} className="mt-1.5 text-sm font-medium text-error">{error}</p>
       ) : (
         hint && <p id={`${id}-note`} className="mt-1.5 text-sm text-muted">{hint}</p>
       )}
@@ -27,7 +27,7 @@ const described = (id: string, { hint, error }: FieldProps) => ({
   id,
   'aria-invalid': error ? true : undefined,
   'aria-describedby': error || hint ? `${id}-note` : undefined,
-  className: cx(control, error ? 'border-coral-700' : 'border-line'),
+  className: cx(control, error ? 'border-error' : 'border-line'),
 });
 
 export function Input({ label, hint, error, ...rest }: FieldProps & InputHTMLAttributes<HTMLInputElement>) {

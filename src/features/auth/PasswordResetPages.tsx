@@ -31,7 +31,7 @@ export function ForgotPasswordPage() {
           setSent(true);
         }}
       />
-      <p className="mt-8"><Link to="/login" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('invite.goLogin')}</Link></p>
+      <p className="mt-8"><Link to="/login" className="font-semibold text-accent underline underline-offset-4">{t('invite.goLogin')}</Link></p>
     </AuthLayout>
   );
 }

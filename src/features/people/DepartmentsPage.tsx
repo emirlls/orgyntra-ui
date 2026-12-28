@@ -26,7 +26,7 @@ export function DepartmentsPage() {
       ) : departments.data.length === 0 ? (
         <Message title={t('departments.emptyTitle')} text={t('departments.emptyText')}>{create}</Message>
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
           {departments.data.map((unit) => (
             <li key={unit.id} className="flex items-center gap-2 py-2.5">
               <span className="min-w-0 flex-1 truncate font-medium">{unit.name}</span>

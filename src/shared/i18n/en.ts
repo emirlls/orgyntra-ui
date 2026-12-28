@@ -2,6 +2,7 @@ import type { tr } from './tr';
 
 export const en: typeof tr = {
   common: { cancel: 'Cancel', close: 'Close', save: 'Save', saved: 'Saved', loading: 'Loading', none: 'None', all: 'All', edit: 'Edit', delete: 'Delete', rename: 'Rename', name: 'Name' },
+  theme: { dark: 'Switch to the dark theme', light: 'Switch to the light theme' },
   nav: {
     label: 'Main menu', skip: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', switchCompany: 'Switch company', signOut: 'Sign out',
     home: 'Home', surveys: 'Surveys', reports: 'Reports', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company', auditLog: 'Audit log', platform: 'Platform', companies: 'Companies', backToCompany: 'Back to the company',
@@ -24,6 +25,45 @@ export const en: typeof tr = {
     forgot: 'I forgot my password', forgotTitle: 'Reset your password', forgotText: 'Enter the e-mail address of your account.', resetSent: 'If {{email}} has an account, we sent it a password link.', resetTitle: 'Choose a new password', resetText: 'Your sessions on other devices end.', reset: 'Change password', resetDone: 'Your password has changed. Sign in with the new one.',
     signUpTitle: 'Open your company', signUpText: 'Enter your e-mail address and we will send you a link. You become the first administrator of the company.', signUp: 'Open the company', closed: 'New company sign-up is closed right now.',
   },
+  welcome: {
+    title: 'Learn what your employees think without seeing names', text: 'Orgyntra is an app for surveys inside a company. Employees answer the questions, and the company sees the shared result instead of who wrote what.', enter: 'Go to the app',
+    useTitle: 'What is it for?',
+    use: {
+      employees: { title: 'Employees', text: 'Share what they think about workload, management or pay without their name being shown. They can update their answers until the survey closes.' },
+      peopleOps: { title: 'Human resources', text: 'Open a survey within minutes from ready-made questions. Invite the whole company, a team or single people.' },
+      management: { title: 'Management', text: 'See in one report which topics go well, which need attention and how departments differ.' },
+    },
+    navUse: 'What it is for', navGuide: 'How it is used', 
+    ai: {
+      examples: 'Examples from the AI analysis',
+      title: 'AI finds what scattered answers have in common',
+      text: 'Each petal here is one written answer. Those that say something similar on a topic come together and enter the report as a short summary.',
+      loneTitle: 'Answers on their own', loneText: 'If fewer than three people wrote about a topic, it does not enter the report. So what one person wrote does not stand out.',
+      own: 'The model runs at night on a server we manage.', people: 'AI can be wrong. A person reviews every summary before it is published.', scores: 'Scores and shares are calculated without AI.',
+    },
+    guideTitle: 'How is it used?', guideText: 'Five steps from opening the company to reading the results. The data on the screens is made up.', tryIt: 'Try it. Your choices are not sent anywhere.',
+    steps: {
+      prepare: { title: 'Prepare your company', text: 'Open your company and add departments and teams. Invite employees by e-mail; everyone chooses their own password.' },
+      publish: { title: 'Choose questions and publish', text: 'Start with 13 ready-made questions or write your own. Choose who is invited and when it ends, then publish.' },
+      answer: { title: 'Let employees answer', text: 'An invited person signs in and answers once. Managers see only how many people answered.' },
+      read: { title: 'Read the results', text: 'The report is ready when the survey closes. Topics are sorted from best to weakest, with departments and single questions on the same page.' },
+      themes: { title: 'Publish common topics', text: 'At night, AI sums up what at least three people wrote about. A summary enters the report only after you review and approve it.' },
+    },
+    trustTitle: 'How are answers protected?', trustLink: 'Read the privacy page',
+    trust: {
+      names: 'Name, e-mail, IP address and the time of answering are not stored with an answer.', closing: 'Nobody can see results before the survey closes.',
+      texts: 'The text of written answers is not shown to any role.', model: 'The AI runs on a server we manage. The texts are not sent to any other AI company.',
+    },
+    trustLimit: 'No method is perfect. When few people answer, an answer can be guessed; the privacy page describes the remaining risks openly.',
+    sample: {
+      survey: 'Autumn Pulse Survey', software: 'Software Development', sales: 'Sales', support: 'Customer Support',
+      scale: 'I can say what I think here without fear.', yesNo: 'Would you recommend this company to a friend as a place to work?', written: 'What would you like to see changed first?',
+      teamworkTitle: 'Strong support within teams', teamworkText: 'Employees say they are comfortable asking for help and that work is shared in busy periods.',
+      flexTitle: 'Flexibility makes private life easier', flexText: 'Flexible hours and remote days are welcomed.',
+      toolsTitle: 'Scattered tools cost time', toolsText: 'Entering data twice and approvals by hand slow the work down.',
+      careerTitle: 'Promotion criteria are unclear', careerText: 'Unwritten conditions for promotion and irregular development talks stand out.',
+    },
+  },
   invite: {
     title: '{{company}} invites you', newText: 'Open your account with {{email}}. Only you will know your password.', existingText: 'You have an account with {{email}}. Sign in to join.',
     readyText: 'You can join with your account {{email}}.', otherText: 'This invitation is for {{email}}. You are signed in as {{current}}.',
@@ -31,7 +71,7 @@ export const en: typeof tr = {
     invalidTitle: 'The invitation link is incomplete', invalidText: 'Make sure you copied the whole link, or ask your administrator for a new one.', failedTitle: 'The invitation cannot be opened', goLogin: 'Go to sign-in',
   },
   home: {
-    latestReports: 'Latest results', answer: 'Give your answers', answered: 'You have answered', hello: 'Hello {{name}}', emptyTitle: 'No open surveys', emptyText: 'When your company invites you to a survey, it appears here.',
+    latestReports: 'Latest results', answer: 'Give your answers', answered: 'You have answered', hello: 'Hello {{name}}', waiting_zero: 'No survey is waiting for your answers.', waiting_one: '{{count}} survey is waiting for your answers.', waiting_other: '{{count}} surveys are waiting for your answers.', emptyTitle: 'No open surveys', emptyText: 'When your company invites you to a survey, it appears here.',
     openSurveys: 'Surveys you are invited to', setupTitle: 'Prepare your company', setupText: 'Decide who will take part before you send a survey.',
     departments: 'Add departments', departmentsText: 'Reports are broken down by department.', teams: 'Create a team', teamsText: 'You can invite a whole team to a survey at once.', members: 'Invite employees', membersText: 'Each person joins with their own link and chooses their own password.', done: 'Done',
   },
@@ -67,10 +107,10 @@ export const en: typeof tr = {
     low: 'Few people answered. These results could give away who answered what. Read them with care and do not try to identify people.',
     topics: 'Topics', topicsText: 'Questions scored from 1 to 5, starting with the highest average.', negative: 'Negative (1–2)', neutral: 'Neutral (3)', positive: 'Positive (4–5)', average: 'Average', averageOf: 'average {{score}}', asTable: 'Show as a table',
     answers_one: '{{count}} answer', answers_other: '{{count}} answers', people_one: '{{count}} person', people_other: '{{count}} people', many: 'More than one could be chosen, so the total can exceed 100%', written: 'The text of written answers is shown to nobody, to protect those who wrote them.',
-    departments: 'Departments', departmentsText: 'Topic averages. Departments with fewer than 5 responses are counted together. Topics that fewer than 5 people in a group answered are not shown.', noDepartments: 'Comparing departments needs at least two groups with 5 or more responses.', otherDepartments: 'Other',
+    sections: 'Sections of the report', departments: 'Departments', departmentsText: 'Topic averages. Departments with fewer than 5 responses are counted together. Topics that fewer than 5 people in a group answered are not shown.', noDepartments: 'Comparing departments needs at least two groups with 5 or more responses.', otherDepartments: 'Other',
   },
   insights: {
-    title: 'Written answers', text: 'What at least three people wrote about. An AI model sums it up and an authorised person approves it.', comments_one: '{{count}} answer in this vein', comments_other: '{{count}} answers in this vein',
+    name: 'AI analysis', title: 'AI analysis: written answers', text: 'What at least three people wrote about. An AI model sums it up and an authorised person approves it.', comments_one: '{{count}} answer in this vein', comments_other: '{{count}} answers in this vein',
     sentiment: { Negative: 'Negative', Neutral: 'Neutral', Positive: 'Positive' }, status: { Draft: 'Waiting for approval', Published: 'Published', Rejected: 'Not published' },
     Waiting: 'Written answers are analysed at night. What they have in common appears in the report once approved.', Failed: 'The written answers could not be analysed. The rest of the report is not affected.', noneShown: 'The report shows no themes.', undecided: 'The themes are written and wait for your approval. Readers of the report do not see them until you publish them.',
     toReview_one: '{{count}} theme to approve', toReview_other: '{{count}} themes to approve', reviewCount_one: 'Review {{count}} theme', reviewCount_other: 'Review {{count}} themes', manage: 'Edit themes',

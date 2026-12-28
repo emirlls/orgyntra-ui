@@ -1,5 +1,6 @@
 export const tr = {
   common: { cancel: 'Vazgeç', close: 'Kapat', save: 'Kaydet', saved: 'Kaydedildi', loading: 'Yükleniyor', none: 'Yok', all: 'Tümü', edit: 'Düzenle', delete: 'Sil', rename: 'Yeniden adlandır', name: 'Ad' },
+  theme: { dark: 'Koyu temaya geç', light: 'Açık temaya geç' },
   nav: {
     label: 'Ana menü', skip: 'İçeriğe geç', openMenu: 'Menüyü aç', closeMenu: 'Menüyü kapat', switchCompany: 'Şirket değiştir', signOut: 'Çıkış yap',
     home: 'Ana sayfa', surveys: 'Değerlendirmeler', reports: 'Raporlar', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket', auditLog: 'Denetim kaydı', platform: 'Platform yönetimi', companies: 'Şirketler', backToCompany: 'Şirkete dön',
@@ -22,6 +23,45 @@ export const tr = {
     forgot: 'Parolamı unuttum', forgotTitle: 'Parolanızı sıfırlayın', forgotText: 'Hesabınızın e-posta adresini yazın.', resetSent: '{{email}} adresine ait bir hesap varsa parola bağlantısını gönderdik.', resetTitle: 'Yeni parola belirleyin', resetText: 'Diğer cihazlardaki oturumlarınız kapanır.', reset: 'Parolayı değiştir', resetDone: 'Parolanız değişti. Yeni parolanızla giriş yapın.',
     signUpTitle: 'Şirketinizi açın', signUpText: 'E-posta adresinizi yazın, size bir bağlantı gönderelim. Şirketin ilk yöneticisi siz olursunuz.', signUp: 'Şirketi aç', closed: 'Yeni şirket kaydı şu anda kapalı.',
   },
+  welcome: {
+    title: 'Çalışanlarınızın düşüncesini isim görmeden öğrenin', text: 'Orgyntra, şirket içi değerlendirme uygulamasıdır. Çalışanlar soruları yanıtlar, şirket kimin ne yazdığını değil ortak sonucu görür.', enter: 'Uygulamaya git',
+    useTitle: 'Ne işe yarar?',
+    use: {
+      employees: { title: 'Çalışanlar', text: 'İş yükü, yönetim veya maaş hakkındaki görüşlerini adları görünmeden paylaşır. Değerlendirme kapanana kadar yanıtlarını güncelleyebilir.' },
+      peopleOps: { title: 'İnsan kaynakları', text: 'Hazır sorularla dakikalar içinde değerlendirme açar. Tüm şirketi, bir takımı veya tek tek kişileri davet eder.' },
+      management: { title: 'Yönetim', text: 'Hangi konuların iyi gittiğini, hangilerinin ilgi beklediğini ve departmanlar arasındaki farkı tek raporda görür.' },
+    },
+    navUse: 'Ne işe yarar', navGuide: 'Nasıl kullanılır', 
+    ai: {
+      examples: 'Yapay zekâ analizinden örnekler',
+      title: 'Yapay zekâ, dağınık yanıtlardaki ortak konuyu bulur',
+      text: 'Buradaki her yaprak bir yazılı yanıt. Aynı konuda benzer şeyler yazanlar bir araya gelir ve rapora kısa bir özet olarak girer.',
+      loneTitle: 'Tek kalan yanıtlar', loneText: 'Bir konuda en az üç kişi yazmadıysa o konu rapora girmez. Böylece tek kişinin yazdığı öne çıkmaz.',
+      own: 'Model bizim yönettiğimiz sunucuda, gece çalışır.', people: 'Yapay zekâ yanılabilir. Her özeti yayından önce bir insan inceler.', scores: 'Puanlar ve oranlar yapay zekâ olmadan hesaplanır.',
+    },
+    guideTitle: 'Nasıl kullanılır?', guideText: 'Şirketi açmaktan sonuçları okumaya beş adım. Ekranlardaki veriler örnektir.', tryIt: 'Deneyebilirsiniz, seçimleriniz hiçbir yere gönderilmez.',
+    steps: {
+      prepare: { title: 'Şirketinizi hazırlayın', text: 'Şirketinizi açın, departmanları ve takımları ekleyin. Çalışanları e-postayla davet edin, herkes parolasını kendisi belirler.' },
+      publish: { title: 'Soruları seçip yayınlayın', text: 'Hazır 13 soruyla başlayın veya kendi sorularınızı yazın. Davetlileri ve bitiş zamanını seçip yayınlayın.' },
+      answer: { title: 'Çalışanlar yanıtlasın', text: 'Davet edilen kişi giriş yapar ve bir kez yanıt verir. Yöneticiler yalnızca kaç kişinin yanıtladığını görür.' },
+      read: { title: 'Sonuçları okuyun', text: 'Değerlendirme kapanınca rapor hazırdır. Konular en iyiden en zayıfa sıralanır, departman karşılaştırması ve soru sonuçları aynı sayfadadır.' },
+      themes: { title: 'Ortak konuları yayınlayın', text: 'Yapay zekâ, en az üç kişinin yazdığı konuları gece özetler. Özetler siz inceleyip onayladıktan sonra rapora girer.' },
+    },
+    trustTitle: 'Yanıtlar nasıl korunur?', trustLink: 'Gizlilik sayfasını okuyun',
+    trust: {
+      names: 'Ad, e-posta, IP adresi ve yanıt saati yanıtla birlikte saklanmaz.', closing: 'Değerlendirme kapanmadan hiç kimse sonuç göremez.',
+      texts: 'Yazılı yanıtların metni hiçbir role gösterilmez.', model: 'Yapay zekâ bizim yönettiğimiz sunucuda çalışır. Metinler başka bir yapay zekâ şirketine gönderilmez.',
+    },
+    trustLimit: 'Hiçbir yöntem kusursuz değildir. Az kişi yanıtladığında bir yanıt tahmin edilebilir, kalan riskleri gizlilik sayfasında açıkça anlatıyoruz.',
+    sample: {
+      survey: 'Sonbahar Nabız Değerlendirmesi', software: 'Yazılım Geliştirme', sales: 'Satış', support: 'Müşteri Destek',
+      scale: 'Burada düşüncemi çekinmeden söyleyebiliyorum.', yesNo: 'Bu şirketi çalışmak için bir arkadaşınıza önerir misiniz?', written: 'İlk olarak neyin değişmesini isterdiniz?',
+      teamworkTitle: 'Ekip içi dayanışma güçlü', teamworkText: 'Çalışanlar destek istemekten çekinmediklerini ve yoğun dönemlerde iş paylaşıldığını belirtiyor.',
+      flexTitle: 'Esnek düzen özel hayatı kolaylaştırıyor', flexText: 'Çalışma saatlerindeki esneklik ve uzaktan günler memnuniyetle karşılanıyor.',
+      toolsTitle: 'Dağınık araçlar zaman kaybettiriyor', toolsText: 'Tekrarlanan veri girişi ve elle yürüyen onaylar işi yavaşlatıyor.',
+      careerTitle: 'Terfi ölçütleri açık değil', careerText: 'Yükselme koşullarının yazılı olmaması ve gelişim görüşmelerinin düzensizliği öne çıkıyor.',
+    },
+  },
   invite: {
     title: '{{company}} sizi davet ediyor', newText: '{{email}} adresiyle hesabınızı açın. Parolanızı yalnızca siz bilirsiniz.', existingText: '{{email}} adresiyle bir hesabınız var. Katılmak için giriş yapın.',
     readyText: '{{email}} hesabınızla katılabilirsiniz.', otherText: 'Bu davet {{email}} için. Şu anda {{current}} ile giriş yapmışsınız.',
@@ -29,7 +69,7 @@ export const tr = {
     invalidTitle: 'Davet bağlantısı eksik', invalidText: 'Bağlantının tamamını kopyaladığınızdan emin olun veya yöneticinizden yeni bir bağlantı isteyin.', failedTitle: 'Davet açılamadı', goLogin: 'Giriş sayfasına git',
   },
   home: {
-    latestReports: 'Son sonuçlar', answer: 'Değerlendir', answered: 'Yanıtladınız', hello: 'Merhaba {{name}}', emptyTitle: 'Açık değerlendirme yok', emptyText: 'Şirketiniz sizi bir değerlendirmeye davet ettiğinde burada görünür.',
+    latestReports: 'Son sonuçlar', answer: 'Değerlendir', answered: 'Yanıtladınız', hello: 'Merhaba {{name}}', waiting_zero: 'Yanıtınızı bekleyen değerlendirme yok.', waiting_one: '{{count}} değerlendirme yanıtınızı bekliyor.', waiting_other: '{{count}} değerlendirme yanıtınızı bekliyor.', emptyTitle: 'Açık değerlendirme yok', emptyText: 'Şirketiniz sizi bir değerlendirmeye davet ettiğinde burada görünür.',
     openSurveys: 'Davetli olduğunuz değerlendirmeler', setupTitle: 'Şirketinizi hazırlayın', setupText: 'Değerlendirme göndermeden önce kimlerin katılacağını belirleyin.',
     departments: 'Departmanları ekleyin', departmentsText: 'Raporlardaki kırılım departmanlara göredir.', teams: 'Takım kurun', teamsText: 'Bir takımı değerlendirmeye tek seferde davet edebilirsiniz.', members: 'Çalışanları davet edin', membersText: 'Her kişi kendi bağlantısıyla katılır ve parolasını kendisi belirler.', done: 'Tamamlandı',
   },
@@ -65,10 +105,10 @@ export const tr = {
     low: 'Az kişi yanıtladı. Bu sonuçlar kimin ne yanıt verdiğini tahmin ettirebilir. Kişileri bulmaya çalışmadan, dikkatle değerlendirin.',
     topics: 'Konular', topicsText: '1–5 arası puanlanan sorular, ortalaması en yüksek konudan başlayarak.', negative: 'Olumsuz (1–2)', neutral: 'Nötr (3)', positive: 'Olumlu (4–5)', average: 'Ortalama', averageOf: 'ortalama {{score}}', asTable: 'Tablo olarak göster',
     answers_one: '{{count}} yanıt', answers_other: '{{count}} yanıt', people_one: '{{count}} kişi', people_other: '{{count}} kişi', many: 'Birden fazla seçilebildiği için toplam %100’ü geçebilir', written: 'Yazılı yanıtların metni, yazanları korumak için hiç kimseye gösterilmez.',
-    departments: 'Departmanlar', departmentsText: 'Konu ortalamaları. 5’ten az yanıt gelen departmanlar birlikte sayılır. Bir grupta 5’ten az kişinin yanıtladığı konular gösterilmez.', noDepartments: 'Departman karşılaştırması için en az iki grupta 5 veya daha fazla yanıt gerekir.', otherDepartments: 'Diğer',
+    sections: 'Rapor bölümleri', departments: 'Departmanlar', departmentsText: 'Konu ortalamaları. 5’ten az yanıt gelen departmanlar birlikte sayılır. Bir grupta 5’ten az kişinin yanıtladığı konular gösterilmez.', noDepartments: 'Departman karşılaştırması için en az iki grupta 5 veya daha fazla yanıt gerekir.', otherDepartments: 'Diğer',
   },
   insights: {
-    title: 'Yazılı yanıtlar', text: 'En az üç kişinin yazdığı ortak konular. Metinleri yapay zekâ özetler, yetkili bir kişi onaylar.', comments_one: 'Bu yönde {{count}} yanıt', comments_other: 'Bu yönde {{count}} yanıt',
+    name: 'Yapay zekâ analizi', title: 'Yapay zekâ analizi: yazılı yanıtlar', text: 'En az üç kişinin yazdığı ortak konular. Özetleri yapay zekâ yazar, yetkili bir kişi onaylar.', comments_one: 'Bu yönde {{count}} yanıt', comments_other: 'Bu yönde {{count}} yanıt',
     sentiment: { Negative: 'Olumsuz', Neutral: 'Nötr', Positive: 'Olumlu' }, status: { Draft: 'Onay bekliyor', Published: 'Yayında', Rejected: 'Yayında değil' },
     Waiting: 'Yazılı yanıtlar gece analiz edilir. Ortak konular onaylandıktan sonra raporda görünür.', Failed: 'Yazılı yanıtlar analiz edilemedi. Raporun geri kalanı bundan etkilenmez.', noneShown: 'Raporda gösterilen bir tema yok.', undecided: 'Temalar yazıldı ve onayınızı bekliyor. Siz yayınlayana kadar raporu okuyanlar bunları görmez.',
     toReview_one: '{{count}} tema onay bekliyor', toReview_other: '{{count}} tema onay bekliyor', reviewCount_one: '{{count}} temayı incele', reviewCount_other: '{{count}} temayı incele', manage: 'Temaları düzenle',

@@ -34,10 +34,10 @@ export function MemberPicker({ chosen, onChange, isIn }: Props) {
           <ul>
             {candidates.map((member) => (
               <li key={member.id}>
-                <label className="flex cursor-pointer items-center gap-3 rounded px-2 py-2.5 hover:bg-cobalt-50">
+                <label className="flex cursor-pointer items-center gap-3 rounded px-2 py-2.5 hover:bg-tint">
                   <input
                     type="checkbox"
-                    className="size-5 shrink-0 accent-cobalt-700"
+                    className="size-5 shrink-0 accent-accent"
                     checked={chosen.includes(member.id)}
                     onChange={(event) => onChange(event.target.checked ? [...chosen, member.id] : chosen.filter((id) => id !== member.id))}
                   />

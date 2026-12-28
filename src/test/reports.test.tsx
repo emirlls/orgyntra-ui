@@ -1,6 +1,7 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '@/app/App';
+import { queryClient } from '@/app/queryClient';
 import { router } from '@/app/router';
 import { useSession } from '@/shared/auth/session';
 import { Permissions } from '@/shared/domain/permissions';
@@ -63,6 +64,21 @@ describe('reports', () => {
     await open('/reports/s1');
     expect(await screen.findByText(/Az kişi yanıtladı/)).toBeVisible();
     expect(screen.getByText(/en az iki grupta/)).toBeVisible();
+  });
+
+  it('link to each of their parts, the AI analysis only where there is one', async () => {
+    fakeApi(inside({ analysis: 'Waiting' }));
+    await open('/reports/s1');
+    const links = within(await screen.findByRole('navigation', { name: 'Rapor bölümleri' })).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Konular', 'Yapay zekâ analizi', 'Departmanlar', 'Sorular']);
+    links.forEach((link) => expect(document.querySelector(link.getAttribute('href')!)).toContainElement(screen.getByRole('heading', { level: 2, name: new RegExp(link.textContent!) })));
+
+    cleanup();
+    fakeApi(inside());
+    queryClient.clear();
+    render(<App />);
+    expect(await screen.findByRole('link', { name: 'Departmanlar' })).toBeVisible();
+    expect(screen.queryByText(/Yapay zekâ analizi/)).not.toBeInTheDocument();
   });
 
   it('say so when nobody answered', async () => {

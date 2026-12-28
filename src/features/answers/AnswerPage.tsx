@@ -19,7 +19,7 @@ export function AnswerPage() {
 const PrivacyLink = () => {
   const { t } = useTranslation();
   // In a new tab: what is filled in stays.
-  return <Link to="/privacy" target="_blank" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('privacy.link')}</Link>;
+  return <Link to="/privacy" target="_blank" className="font-semibold text-accent underline underline-offset-4">{t('privacy.link')}</Link>;
 };
 
 function AnswerForm({ survey }: { survey: MySurveyDetails }) {
@@ -47,11 +47,11 @@ function AnswerForm({ survey }: { survey: MySurveyDetails }) {
   if (send.isSuccess) return <Sent endsAt={survey.endsAt} />;
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to="/" className="text-sm font-semibold text-cobalt-700 underline underline-offset-4">{t('nav.home')}</Link>
+      <Link to="/" className="text-sm font-semibold text-accent underline underline-offset-4">{t('nav.home')}</Link>
       <h1 className="mt-3 text-3xl font-semibold break-words">{survey.title}</h1>
       <p className="mt-2 text-muted">{t('surveys.ends', { date: formatDateTime(survey.endsAt, i18n.language) })}</p>
       {survey.description && <p className="mt-4 break-words whitespace-pre-line">{survey.description}</p>}
-      <p className="mt-6 rounded-xl bg-cobalt-50 p-4">{t(survey.hasAnswered ? 'answers.updateText' : 'answers.intro')} <PrivacyLink /></p>
+      <p className="mt-6 rounded-2xl bg-tint p-4">{t(survey.hasAnswered ? 'answers.updateText' : 'answers.intro')} <PrivacyLink /></p>
 
       <form className="mt-8 space-y-8" noValidate onSubmit={submit}>
         {survey.questions.map((question, index) => (

@@ -16,7 +16,7 @@ export function ThemeReviewPage() {
   const { surveyTitle, themes } = review.data;
   return (
     <>
-      <Link to={`/reports/${surveyId}`} className="text-sm font-semibold text-cobalt-700 underline underline-offset-4">{t('insights.back')}</Link>
+      <Link to={`/reports/${surveyId}`} className="text-sm font-semibold text-accent underline underline-offset-4">{t('insights.back')}</Link>
       <h1 className="mt-3 text-3xl font-semibold">{t('insights.reviewTitle')}</h1>
       <p className="mt-2 font-medium break-words">{surveyTitle}</p>
       <p className="mt-3 max-w-2xl text-muted">{t('insights.reviewText')}</p>

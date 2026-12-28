@@ -56,7 +56,7 @@ export function EditMemberDialog({ member, onClose }: { member: Member; onClose:
         <UnitSelect kind="departments" value={departmentId} onChange={setDepartmentId} />
         <FormError error={update.error} />
         <DialogActions>
-          <Button look="quiet" className="mr-auto text-coral-700" onClick={() => setRemoving(true)}>{t('members.remove')}</Button>
+          <Button look="quiet" className="mr-auto text-error" onClick={() => setRemoving(true)}>{t('members.remove')}</Button>
           <Button type="submit" busy={update.isPending}>{t('common.save')}</Button>
         </DialogActions>
       </form>

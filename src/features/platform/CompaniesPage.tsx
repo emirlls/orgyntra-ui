@@ -29,7 +29,7 @@ export function CompaniesPage() {
       ) : items.length === 0 ? (
         <Message title={t(search ? 'platform.noMatchTitle' : 'platform.emptyTitle')} text={t(search ? 'platform.noMatchText' : 'platform.emptyText')} />
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-4 sm:px-5">
           {items.map((company) => <CompanyRow key={company.id} company={company} />)}
         </ul>
       )}

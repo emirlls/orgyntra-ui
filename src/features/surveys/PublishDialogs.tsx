@@ -34,7 +34,7 @@ export function PublishDialog({ survey, onClose }: { survey: Survey; onClose: ()
       {missing.length > 0 ? (
         <ul className="list-disc space-y-1.5 pl-5">{missing.map((text) => <li key={text}>{text}</li>)}</ul>
       ) : (
-        <ul className="space-y-1.5 rounded-md bg-cobalt-50 px-4 py-3 font-medium">
+        <ul className="space-y-1.5 rounded-lg bg-tint px-4 py-3 font-medium">
           <li>{t('surveys.questionCount', { count: survey.questions.length })}</li>
           <li>{t('surveys.invitedCount', { count: invitedCount })}</li>
           {inviteCode && <li>{t('surveys.alsoByLink')}</li>}
