@@ -12,6 +12,10 @@
   --color-turquoise: #23a6a8;
   --color-coral: #d9503f;
   --color-coral-700: #b23a2b;
+  /* Charts: an unhappy, an undecided and a happy answer. */
+  --color-negative: #c94434;
+  --color-neutral: #b4bfce;
+  --color-positive: #2f62c9;
   --color-glaze: #f5f8fb;
   --color-line: #d3dce8;
   --color-ink: #1a2438;

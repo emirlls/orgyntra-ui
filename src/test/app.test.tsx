@@ -23,6 +23,7 @@ const inside = (permissions: string[] = Object.values(Permissions)) => ({
   ]),
   'GET /invitations': list([]),
   'GET /my-surveys': list([]),
+  'GET /reports': list([]),
 });
 
 const open = async (path: string) => {

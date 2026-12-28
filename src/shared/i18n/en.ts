@@ -4,7 +4,7 @@ export const en: typeof tr = {
   common: { cancel: 'Cancel', close: 'Close', save: 'Save', saved: 'Saved', loading: 'Loading', none: 'None', all: 'All', edit: 'Edit', delete: 'Delete', rename: 'Rename', name: 'Name' },
   nav: {
     label: 'Main menu', skip: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', switchCompany: 'Switch company', signOut: 'Sign out',
-    home: 'Home', surveys: 'Surveys', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company',
+    home: 'Home', surveys: 'Surveys', reports: 'Reports', members: 'Members', teams: 'Teams', departments: 'Departments', company: 'Company',
   },
   roles: { CompanyAdmin: 'Company administrator', PeopleOps: 'Human resources', ReportViewer: 'Report viewer', Employee: 'Employee' },
   roleHints: {
@@ -31,7 +31,7 @@ export const en: typeof tr = {
     invalidTitle: 'The invitation link is incomplete', invalidText: 'Make sure you copied the whole link, or ask your administrator for a new one.', failedTitle: 'The invitation cannot be opened', goLogin: 'Go to sign-in',
   },
   home: {
-    answer: 'Give your answers', answered: 'You have answered', hello: 'Hello {{name}}', emptyTitle: 'No open surveys', emptyText: 'When your company invites you to a survey, it appears here.',
+    latestReports: 'Latest results', answer: 'Give your answers', answered: 'You have answered', hello: 'Hello {{name}}', emptyTitle: 'No open surveys', emptyText: 'When your company invites you to a survey, it appears here.',
     openSurveys: 'Surveys you are invited to', setupTitle: 'Prepare your company', setupText: 'Decide who will take part before you send a survey.',
     departments: 'Add departments', departmentsText: 'Reports are broken down by department.', teams: 'Create a team', teamsText: 'You can invite a whole team to a survey at once.', members: 'Invite employees', membersText: 'Each person joins with their own link and chooses their own password.', done: 'Done',
   },
@@ -61,6 +61,14 @@ export const en: typeof tr = {
     link: 'Invite link', linkText: 'Only signed-in members of the company can take part with this link.', linkLabel: 'Link', createLink: 'Create link', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Could not copy. Select the link and copy it.', renewLink: 'Renew', removeLink: 'Remove', linkCount_one: '{{count}} person joined by the link', linkCount_other: '{{count}} people joined by the link',
   },
   leave: { title: 'Leave without saving?', text: 'Changes you have not saved will be lost.', action: 'Leave without saving' },
+  reports: {
+    title: 'Reports', text: 'Results of closed surveys.', emptyTitle: 'No reports yet', emptyText: 'When a survey closes, its results appear here. Nobody sees results before that.', back: 'All reports', open: 'See results',
+    participation: '{{share}} took part', nobodyTitle: 'Nobody answered', nobodyText_one: 'There was no answer from the {{count}} person invited.', nobodyText_other: 'There were no answers from the {{count}} people invited.',
+    low: 'Few people answered. These results could give away who answered what. Read them with care and do not try to identify people.',
+    topics: 'Topics', topicsText: 'Questions scored from 1 to 5, starting with the highest average.', negative: 'Negative (1–2)', neutral: 'Neutral (3)', positive: 'Positive (4–5)', average: 'Average', averageOf: 'average {{score}}', asTable: 'Show as a table',
+    answers_one: '{{count}} answer', answers_other: '{{count}} answers', people_one: '{{count}} person', people_other: '{{count}} people', many: 'More than one could be chosen, so the total can exceed 100%', written: 'The text of written answers is shown to nobody, to protect those who wrote them.',
+    departments: 'Departments', departmentsText: 'Topic averages. Departments with fewer than 5 responses are counted together. Topics that fewer than 5 people in a group answered are not shown.', noDepartments: 'Comparing departments needs at least two groups with 5 or more responses.', otherDepartments: 'Other',
+  },
   answers: {
     intro: 'Your answers are not stored with your name, and you can update them until the survey closes.', updateText: 'These are the answers you gave before. If you change and send them again, they replace the old ones.',
     textHint: 'Do not write names or details that identify you.', missing: 'Answer this question.', clear: 'Clear answer', many: 'You can choose more than one.',

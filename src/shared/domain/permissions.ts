@@ -3,6 +3,7 @@ export const Permissions = {
   viewPeople: 'Orgyntra.Company.ViewPeople',
   managePeople: 'Orgyntra.Company.ManagePeople',
   manageSurveys: 'Orgyntra.Company.ManageSurveys',
+  viewReports: 'Orgyntra.Company.ViewReports',
 } as const;
 
 export type Permission = (typeof Permissions)[keyof typeof Permissions];

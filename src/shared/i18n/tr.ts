@@ -2,7 +2,7 @@ export const tr = {
   common: { cancel: 'Vazgeç', close: 'Kapat', save: 'Kaydet', saved: 'Kaydedildi', loading: 'Yükleniyor', none: 'Yok', all: 'Tümü', edit: 'Düzenle', delete: 'Sil', rename: 'Yeniden adlandır', name: 'Ad' },
   nav: {
     label: 'Ana menü', skip: 'İçeriğe geç', openMenu: 'Menüyü aç', closeMenu: 'Menüyü kapat', switchCompany: 'Şirket değiştir', signOut: 'Çıkış yap',
-    home: 'Ana sayfa', surveys: 'Değerlendirmeler', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket',
+    home: 'Ana sayfa', surveys: 'Değerlendirmeler', reports: 'Raporlar', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket',
   },
   roles: { CompanyAdmin: 'Şirket yöneticisi', PeopleOps: 'İnsan kaynakları', ReportViewer: 'Rapor okuyucu', Employee: 'Çalışan' },
   roleHints: {
@@ -29,7 +29,7 @@ export const tr = {
     invalidTitle: 'Davet bağlantısı eksik', invalidText: 'Bağlantının tamamını kopyaladığınızdan emin olun veya yöneticinizden yeni bir bağlantı isteyin.', failedTitle: 'Davet açılamadı', goLogin: 'Giriş sayfasına git',
   },
   home: {
-    answer: 'Değerlendir', answered: 'Yanıtladınız', hello: 'Merhaba {{name}}', emptyTitle: 'Açık değerlendirme yok', emptyText: 'Şirketiniz sizi bir değerlendirmeye davet ettiğinde burada görünür.',
+    latestReports: 'Son sonuçlar', answer: 'Değerlendir', answered: 'Yanıtladınız', hello: 'Merhaba {{name}}', emptyTitle: 'Açık değerlendirme yok', emptyText: 'Şirketiniz sizi bir değerlendirmeye davet ettiğinde burada görünür.',
     openSurveys: 'Davetli olduğunuz değerlendirmeler', setupTitle: 'Şirketinizi hazırlayın', setupText: 'Değerlendirme göndermeden önce kimlerin katılacağını belirleyin.',
     departments: 'Departmanları ekleyin', departmentsText: 'Raporlardaki kırılım departmanlara göredir.', teams: 'Takım kurun', teamsText: 'Bir takımı değerlendirmeye tek seferde davet edebilirsiniz.', members: 'Çalışanları davet edin', membersText: 'Her kişi kendi bağlantısıyla katılır ve parolasını kendisi belirler.', done: 'Tamamlandı',
   },
@@ -59,6 +59,14 @@ export const tr = {
     link: 'Davet bağlantısı', linkText: 'Yalnızca giriş yapmış şirket üyeleri bu bağlantıyla katılabilir.', linkLabel: 'Bağlantı', createLink: 'Bağlantı oluştur', copy: 'Bağlantıyı kopyala', copied: 'Bağlantı kopyalandı', copyFailed: 'Kopyalanamadı. Bağlantıyı seçip kopyalayın.', renewLink: 'Yenile', removeLink: 'Kaldır', linkCount_one: 'Bağlantıyla {{count}} kişi katıldı', linkCount_other: 'Bağlantıyla {{count}} kişi katıldı',
   },
   leave: { title: 'Kaydetmeden çıkılsın mı?', text: 'Kaydetmediğiniz değişiklikler kaybolur.', action: 'Kaydetmeden çık' },
+  reports: {
+    title: 'Raporlar', text: 'Kapanan değerlendirmelerin sonuçları.', emptyTitle: 'Henüz rapor yok', emptyText: 'Bir değerlendirme kapandığında sonuçları burada görünür. Kapanmadan hiç kimse sonuç göremez.', back: 'Tüm raporlar', open: 'Sonuçları gör',
+    participation: 'Katılım {{share}}', nobodyTitle: 'Kimse yanıt vermedi', nobodyText_one: 'Davetli {{count}} kişiden yanıt gelmedi.', nobodyText_other: 'Davetli {{count}} kişiden yanıt gelmedi.',
+    low: 'Az kişi yanıtladı. Bu sonuçlar kimin ne yanıt verdiğini tahmin ettirebilir. Kişileri bulmaya çalışmadan, dikkatle değerlendirin.',
+    topics: 'Konular', topicsText: '1–5 arası puanlanan sorular, ortalaması en yüksek konudan başlayarak.', negative: 'Olumsuz (1–2)', neutral: 'Nötr (3)', positive: 'Olumlu (4–5)', average: 'Ortalama', averageOf: 'ortalama {{score}}', asTable: 'Tablo olarak göster',
+    answers_one: '{{count}} yanıt', answers_other: '{{count}} yanıt', people_one: '{{count}} kişi', people_other: '{{count}} kişi', many: 'Birden fazla seçilebildiği için toplam %100’ü geçebilir', written: 'Yazılı yanıtların metni, yazanları korumak için hiç kimseye gösterilmez.',
+    departments: 'Departmanlar', departmentsText: 'Konu ortalamaları. 5’ten az yanıt gelen departmanlar birlikte sayılır. Bir grupta 5’ten az kişinin yanıtladığı konular gösterilmez.', noDepartments: 'Departman karşılaştırması için en az iki grupta 5 veya daha fazla yanıt gerekir.', otherDepartments: 'Diğer',
+  },
   answers: {
     intro: 'Yanıtınız adınızla saklanmaz ve değerlendirme kapanana kadar güncelleyebilirsiniz.', updateText: 'Daha önce verdiğiniz yanıtları görüyorsunuz. Değiştirip yeniden gönderirseniz eskilerinin yerine geçer.',
     textHint: 'İsim ve sizi tanıtacak ayrıntı yazmayın.', missing: 'Bu soruyu yanıtlayın.', clear: 'Yanıtı temizle', many: 'Birden fazla seçebilirsiniz.',

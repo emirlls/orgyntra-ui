@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import { useMe } from '@/features/auth/meApi';
 import { useCan } from '@/features/company/companyApi';
 import { useMembers, useUnits } from '@/features/people/peopleApi';
+import { useReports } from '@/features/reports/reportApi';
+import { ReportList } from '@/features/reports/ReportList';
 import { useMySurveys } from '@/features/surveys/surveyApi';
 import { Permissions } from '@/shared/domain/permissions';
 import { formatDateTime } from '@/shared/i18n/dates';
@@ -14,11 +16,13 @@ export function HomePage() {
   const { t } = useTranslation();
   const { data: me } = useMe();
   const manage = useCan(Permissions.managePeople);
+  const viewReports = useCan(Permissions.viewReports);
   return (
     <>
       <PageHeader title={t('home.hello', { name: me?.name ?? '' })} />
       {manage && <Setup />}
       <OpenSurveys />
+      {viewReports && <LatestReports />}
     </>
   );
 }
@@ -48,6 +52,22 @@ function OpenSurveys() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Only once there is a report; a failure here is no reason to disturb the rest of the page. */
+function LatestReports() {
+  const { t } = useTranslation();
+  const latest = useReports().data?.pages[0]?.items.slice(0, 3) ?? [];
+  if (latest.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="text-xl font-semibold">{t('home.latestReports')}</h2>
+        <Link to="/reports" className="font-semibold text-cobalt-700 underline underline-offset-4">{t('reports.back')}</Link>
+      </div>
+      <ReportList reports={latest} />
     </section>
   );
 }

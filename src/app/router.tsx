@@ -11,6 +11,8 @@ import { DepartmentsPage } from '@/features/people/DepartmentsPage';
 import { MembersPage } from '@/features/people/MembersPage';
 import { TeamsPage } from '@/features/people/TeamsPage';
 import { PrivacyPage } from '@/features/privacy/PrivacyPage';
+import { ReportPage } from '@/features/reports/ReportPage';
+import { ReportsPage } from '@/features/reports/ReportsPage';
 import { InviteesTab } from '@/features/surveys/InviteesTab';
 import { JoinPage } from '@/features/surveys/JoinPage';
 import { QuestionsTab } from '@/features/surveys/QuestionsTab';
@@ -53,6 +55,13 @@ export const router = createBrowserRouter([
                       { path: 'invitees', element: <InviteesTab /> },
                     ],
                   },
+                ],
+              },
+              {
+                element: <RequirePermission permission={Permissions.viewReports} />,
+                children: [
+                  { path: '/reports', element: <ReportsPage /> },
+                  { path: '/reports/:reportId', element: <ReportPage /> },
                 ],
               },
               {
