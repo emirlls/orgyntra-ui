@@ -5,8 +5,8 @@ import { Logo } from '@/shared/ui/Logo';
 
 const Sections = {
   stored: ['noName', 'code', 'department', 'text'],
-  seen: ['managers', 'report', 'comments'],
-  closing: ['deleted', 'noWay'],
+  seen: ['managers', 'report', 'comments', 'themes'],
+  closing: ['deleted', 'noWay', 'model', 'comments'],
   risks: ['few', 'same', 'style', 'admin', 'backups', 'network'],
   advice: ['names', 'events', 'optional'],
 } as const;

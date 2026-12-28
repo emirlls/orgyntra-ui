@@ -6,7 +6,7 @@ import { useSession } from '@/shared/auth/session';
 import { Permissions } from '@/shared/domain/permissions';
 import { fakeApi } from './fakeApi';
 
-const listed = { id: 's1', title: 'Nabız', endsAt: '2026-12-01T09:00:00Z', invitedCount: 20, responseCount: 12 };
+const listed = { id: 's1', title: 'Nabız', endsAt: '2026-12-01T09:00:00Z', invitedCount: 20, responseCount: 12, themesToReview: 0 };
 const report = {
   ...listed,
   isParticipationLow: false,
@@ -19,6 +19,8 @@ const report = {
     { id: 'q2', kind: 'Text', topic: null, text: 'Ne değişsin?', answerCount: 3, average: null, answers: [] },
   ],
   departments: { groups: [{ name: 'Satış', responseCount: 7 }, { name: null, responseCount: 5 }], topics: [{ topic: 'Teamwork', averages: [4.1, 4.9] }] },
+  analysis: null,
+  themes: [],
 };
 const inside = (change: object = {}, permissions: string[] = [Permissions.viewReports]) => ({
   'GET /me': () => ({ data: { id: 'u1', email: 'can@x.test', name: 'Can', surname: 'Er', isPlatformAdmin: false, companies: [{ id: 'c1', name: 'Yıldız', role: 'ReportViewer' }] } }),

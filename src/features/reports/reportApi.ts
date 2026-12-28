@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import type { AnalysisStatus, Theme } from '@/features/insights/insightApi';
 import { useSurveysKey } from '@/features/surveys/surveyApi';
 import { http } from '@/shared/api/http';
 import type { QuestionKind, Topic } from '@/shared/domain/surveys';
@@ -9,6 +10,8 @@ export interface ReportListItem {
   endsAt: string;
   invitedCount: number;
   responseCount: number;
+  /** Always 0 for those who do not review themes. */
+  themesToReview: number;
 }
 
 export interface TopicResult {
@@ -35,6 +38,9 @@ export interface Report extends ReportListItem {
   topics: TopicResult[];
   questions: QuestionResult[];
   departments: { groups: { name: string | null; responseCount: number }[]; topics: { topic: Topic; averages: number[] }[] } | null;
+  /** Null when nobody wrote anything. */
+  analysis: AnalysisStatus | null;
+  themes: Theme[];
 }
 
 const PageSize = 20;
