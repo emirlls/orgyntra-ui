@@ -1,4 +1,3 @@
-import { Copy } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -9,14 +8,9 @@ import { Dialog, DialogActions } from '@/shared/ui/Dialog';
 import { Input } from '@/shared/ui/Field';
 import { FormError } from '@/shared/ui/states';
 import { RoleSelect, UnitSelect } from './MemberFields';
-import { invitationUrl, useInvite } from './peopleApi';
+import { useInvite } from './peopleApi';
 
-export interface IssuedLink {
-  email: string;
-  token: string;
-}
-
-export function InviteDialog({ onClose, onIssued }: { onClose: () => void; onIssued: (link: IssuedLink) => void }) {
+export function InviteDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<Role>('Employee');
@@ -35,7 +29,12 @@ export function InviteDialog({ onClose, onIssued }: { onClose: () => void; onIss
           const checked = emailSchema.safeParse(email);
           setEmailError(checked.success ? undefined : t('validation.email'));
           if (checked.success) {
-            invite.mutate({ email: checked.data, role, departmentId, teamId }, { onSuccess: ({ token }) => onIssued({ email: checked.data, token }) });
+            invite.mutate({ email: checked.data, role, departmentId, teamId }, {
+              onSuccess: () => {
+                toast.success(t('invitations.sent', { email: checked.data }));
+                onClose();
+              },
+            });
           }
         }}
       >
@@ -51,30 +50,6 @@ export function InviteDialog({ onClose, onIssued }: { onClose: () => void; onIss
           <Button type="submit" busy={invite.isPending}>{t('invitations.create')}</Button>
         </DialogActions>
       </form>
-    </Dialog>
-  );
-}
-
-/** The only moment the link can be seen. */
-export function InvitationLinkDialog({ link, onClose, onAnother }: { link: IssuedLink; onClose: () => void; onAnother: () => void }) {
-  const { t } = useTranslation();
-  const url = invitationUrl(link.token);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(t('invitations.copied'));
-    } catch {
-      toast.error(t('invitations.copyFailed'));
-    }
-  };
-  return (
-    <Dialog title={t('invitations.linkTitle')} text={t('invitations.linkText', { email: link.email })} onClose={onClose}>
-      <Input label={t('invitations.link')} readOnly value={url} onFocus={(event) => event.target.select()} />
-      <Button className="mt-4 w-full" onClick={() => void copy()}><Copy className="size-5" aria-hidden />{t('invitations.copy')}</Button>
-      <DialogActions>
-        <Button look="quiet" onClick={onAnother}>{t('invitations.another')}</Button>
-        <Button look="secondary" onClick={onClose}>{t('invitations.done')}</Button>
-      </DialogActions>
     </Dialog>
   );
 }

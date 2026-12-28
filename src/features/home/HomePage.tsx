@@ -4,8 +4,10 @@ import { Link } from 'react-router';
 import { useMe } from '@/features/auth/meApi';
 import { useCan } from '@/features/company/companyApi';
 import { useMembers, useUnits } from '@/features/people/peopleApi';
+import { useMySurveys } from '@/features/surveys/surveyApi';
 import { Permissions } from '@/shared/domain/permissions';
-import { Message, PageHeader } from '@/shared/ui/states';
+import { formatDateTime } from '@/shared/i18n/dates';
+import { ErrorState, Loading, Message, PageHeader } from '@/shared/ui/states';
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -15,8 +17,31 @@ export function HomePage() {
     <>
       <PageHeader title={t('home.hello', { name: me?.name ?? '' })} />
       {manage && <Setup />}
-      <Message title={t('home.emptyTitle')} text={t('home.emptyText')} />
+      <OpenSurveys />
     </>
+  );
+}
+
+/** Surveys this member may answer now. */
+function OpenSurveys() {
+  const { t, i18n } = useTranslation();
+  const surveys = useMySurveys();
+  if (surveys.isPending) return <Loading />;
+  if (surveys.isError) return <ErrorState error={surveys.error} onRetry={() => void surveys.refetch()} />;
+  if (surveys.data.length === 0) return <Message title={t('home.emptyTitle')} text={t('home.emptyText')} />;
+  return (
+    <section>
+      <h2 className="mb-3 text-xl font-semibold">{t('home.openSurveys')}</h2>
+      <ul className="space-y-3">
+        {surveys.data.map((survey) => (
+          <li key={survey.id} className="rounded-xl border border-line bg-white p-5">
+            <h3 className="text-lg font-semibold break-words">{survey.title}</h3>
+            {survey.description && <p className="mt-1 max-w-2xl break-words whitespace-pre-line">{survey.description}</p>}
+            <p className="mt-2 text-sm text-muted">{t('surveys.ends', { date: formatDateTime(survey.endsAt, i18n.language) })}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

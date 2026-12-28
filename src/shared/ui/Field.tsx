@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { cx } from './cx';
 
 const control = 'min-h-11 w-full rounded-md border bg-white px-3 text-ink placeholder:text-muted/70 disabled:bg-glaze';
@@ -44,6 +44,16 @@ export function Select({ label, hint, error, children, ...rest }: FieldProps & S
   return (
     <Wrapper id={id} label={label} hint={hint} error={error}>
       <select {...rest} {...described(id, { label, hint, error })}>{children}</select>
+    </Wrapper>
+  );
+}
+
+export function Textarea({ label, hint, error, ...rest }: FieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const id = useId();
+  const field = described(id, { label, hint, error });
+  return (
+    <Wrapper id={id} label={label} hint={hint} error={error}>
+      <textarea {...rest} {...field} className={cx(field.className, 'block py-2')} />
     </Wrapper>
   );
 }

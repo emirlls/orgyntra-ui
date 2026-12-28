@@ -7,7 +7,7 @@ import { Button } from '@/shared/ui/Button';
 import { controlClass } from '@/shared/ui/Field';
 import { ErrorState, Loading, Message, PageHeader } from '@/shared/ui/states';
 import { EditMemberDialog } from './EditMemberDialog';
-import { InvitationLinkDialog, InviteDialog, type IssuedLink } from './InviteDialog';
+import { InviteDialog } from './InviteDialog';
 import { PendingInvitations } from './PendingInvitations';
 import { useMembers, useUnits, type Member } from './peopleApi';
 import { useDebounced } from './useDebounced';
@@ -19,7 +19,6 @@ export function MembersPage() {
   const [departmentId, setDepartmentId] = useState('');
   const [teamId, setTeamId] = useState('');
   const [inviting, setInviting] = useState(false);
-  const [link, setLink] = useState<IssuedLink>();
   const [editing, setEditing] = useState<Member>();
   const departments = useUnits('departments');
   const teams = useUnits('teams');
@@ -32,7 +31,7 @@ export function MembersPage() {
       <PageHeader title={t('members.title')} text={t('members.text')}>
         {manage && <Button onClick={() => setInviting(true)}>{t('members.invite')}</Button>}
       </PageHeader>
-      {manage && <PendingInvitations onIssued={setLink} />}
+      {manage && <PendingInvitations />}
 
       <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_13rem_13rem]">
         <input type="search" className={controlClass} aria-label={t('members.search')} placeholder={t('members.search')} value={search} onChange={(event) => setSearch(event.target.value)} />
@@ -83,25 +82,7 @@ export function MembersPage() {
         </>
       )}
 
-      {inviting && (
-        <InviteDialog
-          onClose={() => setInviting(false)}
-          onIssued={(issued) => {
-            setInviting(false);
-            setLink(issued);
-          }}
-        />
-      )}
-      {link && (
-        <InvitationLinkDialog
-          link={link}
-          onClose={() => setLink(undefined)}
-          onAnother={() => {
-            setLink(undefined);
-            setInviting(true);
-          }}
-        />
-      )}
+      {inviting && <InviteDialog onClose={() => setInviting(false)} />}
       {editing && <EditMemberDialog member={editing} onClose={() => setEditing(undefined)} />}
     </>
   );

@@ -1,4 +1,4 @@
-import { Building2, Home, LogOut, Menu, Network, UserRound, UsersRound, X } from 'lucide-react';
+import { Building2, ClipboardList, Home, LogOut, Menu, Network, UserRound, UsersRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
@@ -18,10 +18,12 @@ export function AppShell() {
   const { data: me } = useMe();
   const { data: company } = useCompany();
   const viewPeople = useCan(Permissions.viewPeople);
+  const manageSurveys = useCan(Permissions.manageSurveys);
   const manageCompany = useCan(Permissions.manageCompany);
 
   const items = [
     { to: '/', icon: Home, label: t('nav.home'), show: true },
+    { to: '/surveys', icon: ClipboardList, label: t('nav.surveys'), show: manageSurveys },
     { to: '/members', icon: UserRound, label: t('nav.members'), show: viewPeople },
     { to: '/teams', icon: UsersRound, label: t('nav.teams'), show: viewPeople },
     { to: '/departments', icon: Network, label: t('nav.departments'), show: viewPeople },

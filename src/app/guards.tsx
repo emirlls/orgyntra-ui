@@ -27,7 +27,7 @@ export function RequireCompany() {
     if (fallback) selectCompany(fallback);
   }, [fallback, selectCompany]);
 
-  if (!signedIn) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  if (!signedIn) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   if (me.isError) return <Centered><ErrorState error={me.error} onRetry={() => void me.refetch()} /></Centered>;
   if (companies?.length === 0) {
     return (

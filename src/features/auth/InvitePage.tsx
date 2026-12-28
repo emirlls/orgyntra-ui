@@ -12,7 +12,7 @@ import { useSession } from '@/shared/auth/session';
 import { Button, buttonClass } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Field';
 import { FormError, Loading } from '@/shared/ui/states';
-import { acceptInvitation, invitationKey, previewInvitation, signIn, signOut, signUpWithInvitation, type Invitation } from './authApi';
+import { acceptInvitation, linkKey, previewInvitation, signIn, signOut, signUpWithInvitation, type Invitation } from './authApi';
 import { AuthLayout } from './AuthLayout';
 import { LoginForm } from './LoginForm';
 import { meKey, useMe } from './meApi';
@@ -25,7 +25,7 @@ export function InvitePage() {
   const token = useLocation().hash.slice(1);
   const signedIn = useSession((s) => s.tokens !== null);
   const me = useMe();
-  const invitation = useQuery({ queryKey: [invitationKey, token], queryFn: () => previewInvitation(token), enabled: token !== '', retry: false, staleTime: Infinity });
+  const invitation = useQuery({ queryKey: [linkKey, 'invite', token], queryFn: () => previewInvitation(token), enabled: token !== '', retry: false, staleTime: Infinity });
 
   const [entering, setEntering] = useState(false);
 

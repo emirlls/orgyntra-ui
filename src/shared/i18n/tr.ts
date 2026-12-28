@@ -2,7 +2,7 @@ export const tr = {
   common: { cancel: 'Vazgeç', close: 'Kapat', save: 'Kaydet', saved: 'Kaydedildi', loading: 'Yükleniyor', none: 'Yok', all: 'Tümü', edit: 'Düzenle', delete: 'Sil', rename: 'Yeniden adlandır', name: 'Ad' },
   nav: {
     label: 'Ana menü', skip: 'İçeriğe geç', openMenu: 'Menüyü aç', closeMenu: 'Menüyü kapat', switchCompany: 'Şirket değiştir', signOut: 'Çıkış yap',
-    home: 'Ana sayfa', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket',
+    home: 'Ana sayfa', surveys: 'Değerlendirmeler', members: 'Üyeler', teams: 'Takımlar', departments: 'Departmanlar', company: 'Şirket',
   },
   roles: { CompanyAdmin: 'Şirket yöneticisi', PeopleOps: 'İnsan kaynakları', ReportViewer: 'Rapor okuyucu', Employee: 'Çalışan' },
   roleHints: {
@@ -17,7 +17,10 @@ export const tr = {
     email: 'E-posta', password: 'Parola', newPassword: 'Parola belirleyin', passwordHint: 'En az 10 karakter, bir küçük harf ve bir rakam.', name: 'Ad', surname: 'Soyad', companyName: 'Şirket adı',
     loginTitle: 'Giriş yapın', login: 'Giriş yap', wrong: 'E-posta veya parola hatalı. Üst üste yanlış denemede hesap kısa süre kilitlenir.',
     noCompany: 'Şirketiniz henüz Orgyntra’da değil mi?', openCompany: 'Şirket açın', haveAccount: 'Hesabınız var mı?',
-    signUpTitle: 'Şirketinizi açın', signUpText: 'Şirketin ilk yöneticisi siz olursunuz. Ekibinizi sonra davet edersiniz.', signUp: 'Şirketi aç', closed: 'Yeni şirket kaydı şu anda kapalı.',
+    sendLink: 'Bağlantı gönder', checkMail: 'E-postanızı kontrol edin', notArrived: 'Birkaç dakika içinde gelmezse istenmeyen e-posta klasörüne bakın veya yeniden isteyin.', sendAgain: 'Yeniden iste', signUpSent: '{{email}} adresine bir e-posta gönderdik. Şirketinizi içindeki bağlantıyla açabilirsiniz.', confirmed: '{{email}} adresiniz doğrulandı. Şirketin ilk yöneticisi siz olursunuz.',
+    linkFailed: 'Bağlantı açılamadı', linkIncomplete: 'Bağlantı eksik. E-postadaki bağlantının tamamını açtığınızdan emin olun.', newLink: 'Yeni bağlantı iste',
+    forgot: 'Parolamı unuttum', forgotTitle: 'Parolanızı sıfırlayın', forgotText: 'Hesabınızın e-posta adresini yazın.', resetSent: '{{email}} adresine ait bir hesap varsa parola bağlantısını gönderdik.', resetTitle: 'Yeni parola belirleyin', resetText: 'Diğer cihazlardaki oturumlarınız kapanır.', reset: 'Parolayı değiştir', resetDone: 'Parolanız değişti. Yeni parolanızla giriş yapın.',
+    signUpTitle: 'Şirketinizi açın', signUpText: 'E-posta adresinizi yazın, size bir bağlantı gönderelim. Şirketin ilk yöneticisi siz olursunuz.', signUp: 'Şirketi aç', closed: 'Yeni şirket kaydı şu anda kapalı.',
   },
   invite: {
     title: '{{company}} sizi davet ediyor', newText: '{{email}} adresiyle hesabınızı açın. Parolanızı yalnızca siz bilirsiniz.', existingText: '{{email}} adresiyle bir hesabınız var. Katılmak için giriş yapın.',
@@ -27,7 +30,7 @@ export const tr = {
   },
   home: {
     hello: 'Merhaba {{name}}', emptyTitle: 'Açık değerlendirme yok', emptyText: 'Şirketiniz sizi bir değerlendirmeye davet ettiğinde burada görünür.',
-    setupTitle: 'Şirketinizi hazırlayın', setupText: 'Değerlendirme göndermeden önce kimlerin katılacağını belirleyin.',
+    openSurveys: 'Davetli olduğunuz değerlendirmeler', setupTitle: 'Şirketinizi hazırlayın', setupText: 'Değerlendirme göndermeden önce kimlerin katılacağını belirleyin.',
     departments: 'Departmanları ekleyin', departmentsText: 'Raporlardaki kırılım departmanlara göredir.', teams: 'Takım kurun', teamsText: 'Bir takımı değerlendirmeye tek seferde davet edebilirsiniz.', members: 'Çalışanları davet edin', membersText: 'Her kişi kendi bağlantısıyla katılır ve parolasını kendisi belirler.', done: 'Tamamlandı',
   },
   members: {
@@ -36,9 +39,26 @@ export const tr = {
     editTitle: 'Üyeyi düzenle', remove: 'Şirketten çıkar', removeTitle: '{{name}} şirketten çıkarılsın mı?', removeText: 'Erişimi hemen kesilir ve takımlarından çıkar. Gerekirse yeniden davet edebilirsiniz.', removed: 'Üye çıkarıldı',
   },
   invitations: {
-    title: 'Bekleyen davetler', formTitle: 'Kişi davet et', formText: 'Kişiye özel, 7 gün geçerli ve tek kullanımlık bir bağlantı oluşur.', create: 'Bağlantı oluştur', linkTitle: 'Davet bağlantısı hazır', linkText: 'Bağlantıyı {{email}} adresine siz iletin. Güvenlik için yalnızca şimdi gösterilir; kaybolursa yenileyebilirsiniz.', link: 'Bağlantı', copy: 'Bağlantıyı kopyala', copied: 'Bağlantı kopyalandı', copyFailed: 'Kopyalanamadı. Bağlantıyı seçip kopyalayın.', another: 'Başka birini davet et', done: 'Bitti',
-    expires: '{{date}} tarihine kadar geçerli', expired: 'Süresi doldu', renew: 'Bağlantıyı yenile', cancel: 'Daveti iptal et', cancelled: 'Davet iptal edildi',
+    title: 'Bekleyen davetler', formTitle: 'Kişi davet et', formText: 'Bu adrese 7 gün geçerli, tek kullanımlık bir bağlantı göndeririz.', create: 'Davet gönder', sent: '{{email}} adresine davet gönderildi',
+    expires: '{{date}} tarihine kadar geçerli', expired: 'Süresi doldu', resend: 'Yeniden gönder', cancel: 'Daveti iptal et', cancelled: 'Davet iptal edildi',
   },
+  surveys: {
+    title: 'Değerlendirmeler', text: 'Soruları hazırlayın, kimlerin katılacağını seçin ve yayınlayın.', create: 'Değerlendirme hazırla', createAction: 'Taslağı oluştur', emptyTitle: 'Henüz değerlendirme yok', emptyText: 'Hazır sorularla başlayabilir veya kendi sorularınızı yazabilirsiniz.', back: 'Tüm değerlendirmeler', sections: 'Değerlendirme bölümleri',
+    status: { Draft: 'Taslak', Published: 'Yayında', Closed: 'Kapandı' }, ends: '{{date}} tarihine kadar açık', endDate: 'Bitiş: {{date}}', noEnd: 'Bitiş zamanı seçilmedi',
+    name: 'Değerlendirme adı', nameHint: 'Çalışanlar bu adı görür.', start: 'Nasıl başlayalım?', template: 'Hazır sorularla', templateText: '13 soru: yönetim, iş yükü, kariyer ve diğer konular. Dilediğinizi değiştirin.', blank: 'Boş sayfayla', blankText: 'Bütün soruları siz yazın.',
+    questions: 'Sorular', invitees: 'Davetliler', description: 'Açıklama', descriptionHint: 'Çalışanlara neden sorduğunuzu kısaca anlatın.', end: 'Bitiş zamanı',
+    questionCount_one: '{{count}} soru', questionCount_other: '{{count}} soru', noQuestionsTitle: 'Henüz soru yok', noQuestionsText: 'Yayınlamak için en az bir soru gerekir.', addQuestion: 'Soru ekle', question: '{{number}}. soru', questionText: 'Soru metni', kind: 'Yanıt türü', topic: 'Konu', noTopic: 'Konu yok', required: 'Yanıt zorunlu', optional: 'isteğe bağlı', options: 'Seçenekler', optionsHint: 'Her satıra bir seçenek yazın.', optionsInvalid: 'Birbirinden farklı 2 ile 20 arasında seçenek yazın.', optionTooLong: 'Bir seçenek en fazla 120 karakter olabilir.',
+    moveUp: '{{number}}. soruyu yukarı taşı', moveDown: '{{number}}. soruyu aşağı taşı', deleteQuestion: '{{number}}. soruyu sil', unsaved: 'Kaydedilmemiş değişiklikler var', allSaved: 'Tüm değişiklikler kaydedildi', fixFirst: 'Eksik alanları doldurun.', saveFirst: 'Önce değişiklikleri kaydedin.', locked: 'Yayınlanan sorular değiştirilemez; böylece herkes aynı soruları yanıtlar.',
+    kinds: { Scale: '1–5 arası puan', YesNo: 'Evet, hayır, emin değilim', SingleChoice: 'Tek seçim', MultipleChoice: 'Çoklu seçim', Text: 'Yazılı yanıt' },
+    topics: { Direction: 'Genel gidişat', Management: 'Yönetim iletişimi ve şeffaflık', Culture: 'Kültür', Compensation: 'Maaş ve yan haklar', WorkLifeBalance: 'İş-yaşam dengesi', Career: 'Kariyer ve gelişim', JobSecurity: 'İş güvencesi', Workload: 'İş yükü ve kaynak', Teamwork: 'Ekipler arası iş birliği', Engagement: 'Motivasyon ve bağlılık', Tools: 'Teknoloji, araçlar ve süreçler' },
+    publish: 'Yayınla', publishTitle: 'Değerlendirmeyi yayınla', publishText: 'Yayınladıktan sonra sorular değişmez. Davetlileri ve bitiş zamanını değiştirebilirsiniz.', published: 'Değerlendirme yayınlandı', missingText: 'Yayınlamadan önce şunları tamamlayın:', missingQuestions: 'En az bir soru ekleyin.', missingEnd: 'Gelecekte bir bitiş zamanı seçin ve kaydedin.', missingInvitees: 'Birilerini davet edin veya davet bağlantısı oluşturun.', alsoByLink: 'Bağlantıyı açan üyeler de katılabilir',
+    moveEnd: 'Bitişi değiştir', moveEndText: 'Bu zamana kadar yanıt verilebilir ve verilen yanıtlar güncellenebilir.', endInvalid: 'Gelecekte bir zaman seçin.', close: 'Kapat', closeTitle: 'Değerlendirme şimdi kapatılsın mı?', closeText: 'Kimse yeni yanıt veremez veya yanıtını güncelleyemez. Kapanan değerlendirme yeniden açılamaz.', closed: 'Değerlendirme kapatıldı',
+    deleteTitle: '{{title}} silinsin mi?', deleteText: 'Taslak ve soruları kalıcı olarak silinir.', deleted: 'Taslak silindi', leaveTitle: 'Kaydetmeden çıkılsın mı?', leaveText: 'Kaydetmediğiniz değişiklikler kaybolur.', leave: 'Kaydetmeden çık',
+    invitedCount_one: '{{count}} kişi davetli', invitedCount_other: '{{count}} kişi davetli', wereInvited_one: '{{count}} kişi davet edilmişti', wereInvited_other: '{{count}} kişi davet edilmişti', inviteesText: 'Birden çok yoldan davet edilen kişi bir kez sayılır. Kimin yanıt verdiğini hiç kimse göremez.', closedInvitees: 'Değerlendirme kapandığı için davetliler değiştirilemez.',
+    everyone: 'Tüm şirketi davet et', everyoneText: 'Sonradan katılan üyeler de davetli sayılır.', teamsText: 'Takıma sonradan eklenenler de katılabilir, takımdan çıkanların daveti sona erer.', addTeam: 'Takım davet et', people: 'Kişiler', peopleText: 'Tek tek seçtiğiniz üyeler.', addPeople: 'Kişi davet et', invite_one: '{{count}} kişiyi davet et', invite_other: '{{count}} kişiyi davet et', invited: 'Davet edildi', uninvite: 'Daveti kaldır', uninviteOf: '{{name}} davetini kaldır',
+    link: 'Davet bağlantısı', linkText: 'Yalnızca giriş yapmış şirket üyeleri bu bağlantıyla katılabilir.', linkLabel: 'Bağlantı', createLink: 'Bağlantı oluştur', copy: 'Bağlantıyı kopyala', copied: 'Bağlantı kopyalandı', copyFailed: 'Kopyalanamadı. Bağlantıyı seçip kopyalayın.', renewLink: 'Yenile', removeLink: 'Kaldır', linkCount_one: 'Bağlantıyla {{count}} kişi katıldı', linkCount_other: 'Bağlantıyla {{count}} kişi katıldı',
+  },
+  join: { title: 'Değerlendirme açılıyor', done: 'Değerlendirmeye davetlisiniz', failed: 'Değerlendirme açılamadı' },
   teams: {
     title: 'Takımlar', text: 'Bir takımı değerlendirmeye bütün olarak davet edebilirsiniz. Bir kişi birden çok takımda olabilir.', create: 'Takım kur', createTitle: 'Takım kur', renameTitle: 'Takımı yeniden adlandır', emptyTitle: 'Henüz takım yok', emptyText: 'Birlikte çalışan kişileri bir takımda toplayın.', chooseTitle: 'Bir takım seçin', chooseText: 'Üyelerini görmek için listeden bir takım seçin.', missing: 'Bu takım artık yok',
     addMembers: 'Kişi ekle', addTitle: '{{team}} takımına ekle', add_one: '{{count}} kişiyi ekle', add_other: '{{count}} kişiyi ekle', addNone: 'Kişi seçin', added: 'Takıma eklendi', nobodyTitle: 'Takımda kimse yok', nobodyText: 'Şirket üyelerinden seçerek ekleyin.', remove: 'Takımdan çıkar', removeOf: '{{name}} kişisini takımdan çıkar', removed: 'Takımdan çıkarıldı', noMatch: 'Eklenebilecek kişi bulunamadı.',
