@@ -22,6 +22,35 @@ export const tr = {
     forgot: 'Parolamı unuttum', forgotTitle: 'Parolanızı sıfırlayın', forgotText: 'Hesabınızın e-posta adresini yazın.', resetSent: '{{email}} adresine ait bir hesap varsa parola bağlantısını gönderdik.', resetTitle: 'Yeni parola belirleyin', resetText: 'Diğer cihazlardaki oturumlarınız kapanır.', reset: 'Parolayı değiştir', resetDone: 'Parolanız değişti. Yeni parolanızla giriş yapın.',
     signUpTitle: 'Şirketinizi açın', signUpText: 'E-posta adresinizi yazın, size bir bağlantı gönderelim. Şirketin ilk yöneticisi siz olursunuz.', signUp: 'Şirketi aç', closed: 'Yeni şirket kaydı şu anda kapalı.',
   },
+  welcome: {
+    title: 'Çalışanlarınızın düşüncesini isim görmeden öğrenin', text: 'Orgyntra, şirket içi değerlendirme uygulamasıdır. Çalışanlar soruları yanıtlar, şirket kimin ne yazdığını değil ortak sonucu görür.', enter: 'Uygulamaya git',
+    useTitle: 'Ne işe yarar?',
+    use: {
+      employees: { title: 'Çalışanlar', text: 'İş yükü, yönetim veya maaş hakkındaki görüşlerini adları görünmeden paylaşır. Değerlendirme kapanana kadar yanıtlarını güncelleyebilir.' },
+      peopleOps: { title: 'İnsan kaynakları', text: 'Hazır sorularla dakikalar içinde değerlendirme açar. Tüm şirketi, bir takımı veya tek tek kişileri davet eder.' },
+      management: { title: 'Yönetim', text: 'Hangi konuların iyi gittiğini, hangilerinin ilgi beklediğini ve departmanlar arasındaki farkı tek raporda görür.' },
+    },
+    guideTitle: 'Nasıl kullanılır?', guideText: 'Şirketi açmaktan sonuçları okumaya beş adım. Ekranlardaki veriler örnektir.', tryIt: 'Deneyebilirsiniz, seçimleriniz hiçbir yere gönderilmez.',
+    steps: {
+      prepare: { title: 'Şirketinizi hazırlayın', text: 'Şirketinizi açın, departmanları ve takımları ekleyin. Çalışanları e-postayla davet edin, herkes parolasını kendisi belirler.' },
+      publish: { title: 'Soruları seçip yayınlayın', text: 'Hazır 13 soruyla başlayın veya kendi sorularınızı yazın. Davetlileri ve bitiş zamanını seçip yayınlayın.' },
+      answer: { title: 'Çalışanlar yanıtlasın', text: 'Davet edilen kişi giriş yapar ve bir kez yanıt verir. Yöneticiler yalnızca kaç kişinin yanıtladığını görür.' },
+      read: { title: 'Sonuçları okuyun', text: 'Değerlendirme kapanınca rapor hazırdır. Konular en iyiden en zayıfa sıralanır, departman karşılaştırması ve soru sonuçları aynı sayfadadır.' },
+      themes: { title: 'Ortak konuları yayınlayın', text: 'Yapay zekâ, en az üç kişinin yazdığı konuları gece özetler. Özetler siz inceleyip onayladıktan sonra rapora girer.' },
+    },
+    trustTitle: 'Yanıtlar nasıl korunur?', trustLink: 'Gizlilik sayfasını okuyun',
+    trust: {
+      names: 'Ad, e-posta, IP adresi ve yanıt saati yanıtla birlikte saklanmaz.', closing: 'Değerlendirme kapanmadan hiç kimse sonuç göremez.',
+      texts: 'Yazılı yanıtların metni hiçbir role gösterilmez.', model: 'Yapay zekâ bizim yönettiğimiz sunucuda çalışır. Metinler başka bir yapay zekâ şirketine gönderilmez.',
+    },
+    trustLimit: 'Hiçbir yöntem kusursuz değildir. Az kişi yanıtladığında bir yanıt tahmin edilebilir, kalan riskleri gizlilik sayfasında açıkça anlatıyoruz.',
+    sample: {
+      survey: 'Sonbahar Nabız Değerlendirmesi', software: 'Yazılım Geliştirme', sales: 'Satış', support: 'Müşteri Destek',
+      scale: 'Burada düşüncemi çekinmeden söyleyebiliyorum.', yesNo: 'Bu şirketi çalışmak için bir arkadaşınıza önerir misiniz?', written: 'İlk olarak neyin değişmesini isterdiniz?',
+      teamworkTitle: 'Ekip içi dayanışma güçlü', teamworkText: 'Çalışanlar destek istemekten çekinmediklerini ve yoğun dönemlerde iş paylaşıldığını belirtiyor.',
+      careerTitle: 'Terfi ölçütleri açık değil', careerText: 'Yükselme koşullarının yazılı olmaması ve gelişim görüşmelerinin düzensizliği öne çıkıyor.',
+    },
+  },
   invite: {
     title: '{{company}} sizi davet ediyor', newText: '{{email}} adresiyle hesabınızı açın. Parolanızı yalnızca siz bilirsiniz.', existingText: '{{email}} adresiyle bir hesabınız var. Katılmak için giriş yapın.',
     readyText: '{{email}} hesabınızla katılabilirsiniz.', otherText: 'Bu davet {{email}} için. Şu anda {{current}} ile giriş yapmışsınız.',

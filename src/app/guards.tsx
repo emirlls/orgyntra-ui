@@ -27,7 +27,11 @@ export function RequireCompany() {
     if (fallback) selectCompany(fallback);
   }, [fallback, selectCompany]);
 
-  if (!signedIn) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  if (!signedIn) {
+    // Whoever only typed the address gets to know the product; whoever asked for a page signs in and gets it.
+    if (location.pathname === '/') return <Navigate to="/welcome" replace />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  }
   if (me.isError) return <AccountError error={me.error} onRetry={() => void me.refetch()} />;
   if (companies?.length === 0) {
     if (me.data?.isPlatformAdmin) return <Navigate to="/platform" replace />;

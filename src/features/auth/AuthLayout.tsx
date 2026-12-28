@@ -11,7 +11,7 @@ export function AuthLayout({ title, text, children }: { title: string; text?: st
     <div className="min-h-dvh bg-white lg:grid lg:grid-cols-[1.1fr_1fr]">
       <div className="relative flex h-36 flex-col justify-between overflow-hidden bg-cobalt-900 lg:h-auto">
         <TilePattern />
-        <div className="relative w-fit rounded-br-3xl bg-cobalt-900 px-6 py-5 text-white lg:px-10 lg:py-7"><Logo /></div>
+        <div className="relative w-fit rounded-br-3xl bg-cobalt-900 px-6 py-5 text-white lg:px-10 lg:py-7"><Link to="/welcome" className="rounded"><Logo /></Link></div>
         <div className="relative hidden max-w-lg rounded-tr-[4rem] bg-cobalt-900 px-10 pt-10 pb-12 text-white lg:block">
           <p className="font-display text-4xl leading-tight font-semibold text-balance">{t('auth.panelTitle')}</p>
           <p className="mt-4 max-w-md text-lg text-white/85">{t('auth.panelText')}</p>

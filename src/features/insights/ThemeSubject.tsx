@@ -5,7 +5,7 @@ import type { Sentiment, Theme } from './insightApi';
 const fills: Record<Sentiment, string> = { Negative: 'bg-negative', Neutral: 'bg-neutral', Positive: 'bg-positive' };
 
 /** What a theme is about, how people speak of it and how many answers do. */
-export function ThemeSubject({ theme: { topic, sentiment, commentCount } }: { theme: Theme }) {
+export function ThemeSubject({ theme: { topic, sentiment, commentCount } }: { theme: Pick<Theme, 'topic' | 'sentiment' | 'commentCount'> }) {
   const { t } = useTranslation();
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">

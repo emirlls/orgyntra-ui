@@ -24,6 +24,35 @@ export const en: typeof tr = {
     forgot: 'I forgot my password', forgotTitle: 'Reset your password', forgotText: 'Enter the e-mail address of your account.', resetSent: 'If {{email}} has an account, we sent it a password link.', resetTitle: 'Choose a new password', resetText: 'Your sessions on other devices end.', reset: 'Change password', resetDone: 'Your password has changed. Sign in with the new one.',
     signUpTitle: 'Open your company', signUpText: 'Enter your e-mail address and we will send you a link. You become the first administrator of the company.', signUp: 'Open the company', closed: 'New company sign-up is closed right now.',
   },
+  welcome: {
+    title: 'Learn what your employees think without seeing names', text: 'Orgyntra is an app for surveys inside a company. Employees answer the questions, and the company sees the shared result instead of who wrote what.', enter: 'Go to the app',
+    useTitle: 'What is it for?',
+    use: {
+      employees: { title: 'Employees', text: 'Share what they think about workload, management or pay without their name being shown. They can update their answers until the survey closes.' },
+      peopleOps: { title: 'Human resources', text: 'Open a survey within minutes from ready-made questions. Invite the whole company, a team or single people.' },
+      management: { title: 'Management', text: 'See in one report which topics go well, which need attention and how departments differ.' },
+    },
+    guideTitle: 'How is it used?', guideText: 'Five steps from opening the company to reading the results. The data on the screens is made up.', tryIt: 'Try it. Your choices are not sent anywhere.',
+    steps: {
+      prepare: { title: 'Prepare your company', text: 'Open your company and add departments and teams. Invite employees by e-mail; everyone chooses their own password.' },
+      publish: { title: 'Choose questions and publish', text: 'Start with 13 ready-made questions or write your own. Choose who is invited and when it ends, then publish.' },
+      answer: { title: 'Let employees answer', text: 'An invited person signs in and answers once. Managers see only how many people answered.' },
+      read: { title: 'Read the results', text: 'The report is ready when the survey closes. Topics are sorted from best to weakest, with departments and single questions on the same page.' },
+      themes: { title: 'Publish common topics', text: 'At night, AI sums up what at least three people wrote about. A summary enters the report only after you review and approve it.' },
+    },
+    trustTitle: 'How are answers protected?', trustLink: 'Read the privacy page',
+    trust: {
+      names: 'Name, e-mail, IP address and the time of answering are not stored with an answer.', closing: 'Nobody can see results before the survey closes.',
+      texts: 'The text of written answers is not shown to any role.', model: 'The AI runs on a server we manage. The texts are not sent to any other AI company.',
+    },
+    trustLimit: 'No method is perfect. When few people answer, an answer can be guessed; the privacy page describes the remaining risks openly.',
+    sample: {
+      survey: 'Autumn Pulse Survey', software: 'Software Development', sales: 'Sales', support: 'Customer Support',
+      scale: 'I can say what I think here without fear.', yesNo: 'Would you recommend this company to a friend as a place to work?', written: 'What would you like to see changed first?',
+      teamworkTitle: 'Strong support within teams', teamworkText: 'Employees say they are comfortable asking for help and that work is shared in busy periods.',
+      careerTitle: 'Promotion criteria are unclear', careerText: 'Unwritten conditions for promotion and irregular development talks stand out.',
+    },
+  },
   invite: {
     title: '{{company}} invites you', newText: 'Open your account with {{email}}. Only you will know your password.', existingText: 'You have an account with {{email}}. Sign in to join.',
     readyText: 'You can join with your account {{email}}.', otherText: 'This invitation is for {{email}}. You are signed in as {{current}}.',
