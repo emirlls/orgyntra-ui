@@ -7,6 +7,7 @@ import { ForgotPasswordPage, ResetPasswordPage } from '@/features/auth/PasswordR
 import { SignUpPage } from '@/features/auth/SignUpPage';
 import { CompanyPage } from '@/features/company/CompanyPage';
 import { HomePage } from '@/features/home/HomePage';
+import { ThemeReviewPage } from '@/features/insights/ThemeReviewPage';
 import { DepartmentsPage } from '@/features/people/DepartmentsPage';
 import { MembersPage } from '@/features/people/MembersPage';
 import { TeamsPage } from '@/features/people/TeamsPage';
@@ -63,6 +64,10 @@ export const router = createBrowserRouter([
                   { path: '/reports', element: <ReportsPage /> },
                   { path: '/reports/:reportId', element: <ReportPage /> },
                 ],
+              },
+              {
+                element: <RequirePermission permission={Permissions.reviewThemes} />,
+                children: [{ path: '/reports/:reportId/themes', element: <ThemeReviewPage /> }],
               },
               {
                 element: <RequirePermission permission={Permissions.viewPeople} />,

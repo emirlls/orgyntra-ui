@@ -2,6 +2,7 @@ import { TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
+import { ReportThemes } from '@/features/insights/ReportThemes';
 import { formatDateTime } from '@/shared/i18n/dates';
 import { useNumbers } from '@/shared/i18n/numbers';
 import { ErrorState, Loading, Message } from '@/shared/ui/states';
@@ -41,6 +42,11 @@ function Results({ report }: { report: Report }) {
             </p>
           )}
           {topics.length > 0 && <Section title={t('reports.topics')} text={t('reports.topicsText')}><TopicChart topics={topics} /></Section>}
+          {report.analysis && (
+            <Section title={t('insights.title')} text={t('insights.text')}>
+              <ReportThemes surveyId={report.id} analysis={report.analysis} themes={report.themes} toReview={report.themesToReview} />
+            </Section>
+          )}
           <Section title={t('reports.departments')} text={t(departments ? 'reports.departmentsText' : 'reports.noDepartments')}>
             {departments && <DepartmentTable departments={departments} />}
           </Section>
