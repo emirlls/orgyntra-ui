@@ -22,11 +22,11 @@ export function InviteesTab() {
   if (invitees.isPending) return <Loading />;
   if (invitees.isError) return <ErrorState error={invitees.error} onRetry={() => void invitees.refetch()} />;
 
-  const { invitedCount, linkCount } = invitees.data;
+  const { invitedCount, responseCount, linkCount } = invitees.data;
   const isClosed = survey.status === 'Closed';
   return (
     <>
-      <p className="text-lg font-semibold" role="status">{t(isClosed ? 'surveys.wereInvited' : 'surveys.invitedCount', { count: invitedCount })}</p>
+      <p className="text-lg font-semibold" role="status">{t(isClosed ? 'surveys.wereInvited' : 'surveys.invitedCount', { count: invitedCount })}{survey.status !== 'Draft' && `, ${t('surveys.responseCount', { count: responseCount })}`}</p>
       <p className="mt-1 max-w-2xl text-muted">{t(isClosed ? 'surveys.closedInvitees' : 'surveys.inviteesText')}</p>
       <div className="mt-8 space-y-10">
         <Everyone id={survey.id} invitees={invitees.data} locked={isClosed} />

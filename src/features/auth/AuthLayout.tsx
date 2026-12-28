@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { Logo } from '@/shared/ui/Logo';
 import { TilePattern } from '@/shared/ui/TilePattern';
@@ -17,7 +18,7 @@ export function AuthLayout({ title, text, children }: { title: string; text?: st
         </div>
       </div>
       <main className="flex flex-col px-6 py-6 sm:px-10">
-        <div className="self-end"><LanguageSwitch /></div>
+        <div className="flex items-center gap-5 self-end"><Link to="/privacy" className="rounded text-sm font-medium text-muted underline-offset-4 hover:underline">{t('privacy.nav')}</Link><LanguageSwitch /></div>
         <div className="mx-auto my-auto w-full max-w-sm py-8">
           <h1 className="text-3xl font-semibold">{title}</h1>
           {text && <p className="mt-3 text-muted">{text}</p>}

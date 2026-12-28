@@ -244,7 +244,7 @@ describe('surveys', () => {
     ],
     ...change,
   });
-  const invitees = (change: object = {}) => () => ({ data: { everyoneId: null, teams: [], members: [], linkCount: 0, inviteCode: null, invitedCount: 0, ...change } });
+  const invitees = (change: object = {}) => () => ({ data: { everyoneId: null, teams: [], members: [], linkCount: 0, inviteCode: null, invitedCount: 0, responseCount: 0, ...change } });
   beforeEach(signedIn);
 
   it('saves the questions in their new order with the stamp it was given', async () => {
