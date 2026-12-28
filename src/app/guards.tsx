@@ -28,7 +28,15 @@ export function RequireCompany() {
   }, [fallback, selectCompany]);
 
   if (!signedIn) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
-  if (me.isError) return <Centered><ErrorState error={me.error} onRetry={() => void me.refetch()} /></Centered>;
+  if (me.isError) {
+    return (
+      <Centered>
+        <ErrorState error={me.error} onRetry={() => void me.refetch()} />
+        {/* The account itself may be gone; trying again would never help then. */}
+        <div className="mt-4 text-center"><Button look="quiet" onClick={() => void signOut()}>{t('nav.signOut')}</Button></div>
+      </Centered>
+    );
+  }
   if (companies?.length === 0) {
     return (
       <Centered>

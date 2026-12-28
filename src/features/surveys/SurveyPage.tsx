@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet, useNavigate, useOutletContext, useParams } from 
 import { toast } from 'sonner';
 import { errorText } from '@/shared/api/errors';
 import { formatDateTime } from '@/shared/i18n/dates';
-import { Button } from '@/shared/ui/Button';
+import { Button, buttonClass } from '@/shared/ui/Button';
 import { cx } from '@/shared/ui/cx';
 import { ConfirmDialog } from '@/shared/ui/Dialog';
 import { LeaveGuard } from '@/shared/ui/LeaveGuard';
@@ -67,6 +67,7 @@ function Details({ survey }: { survey: Survey }) {
             <Button look="secondary" onClick={() => setDialog('close')}>{t('surveys.close')}</Button>
           </div>
         )}
+        {survey.status === 'Closed' && <Link to={`/reports/${survey.id}`} className={buttonClass('primary')}>{t('reports.open')}</Link>}
       </header>
 
       <nav aria-label={t('surveys.sections')} className="mb-8 flex gap-6 border-b border-line">
